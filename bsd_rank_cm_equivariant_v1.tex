@@ -1,0 +1,1597 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,enumitem,microtype,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Birch and Swinnerton-Dyer Rank Conjecture Over CM Fields and the Equivariant Rank Formula for Nonabelian Extensions},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathbb H}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\tr}{Tr}
+\setlength{\emergencystretch}{2em}
+
+\title[BSD Rank Over CM Fields and Equivariant Rank Formula]{The Birch and Swinnerton-Dyer Rank Conjecture Over CM Fields and the Equivariant Rank Formula for Nonabelian Extensions}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G40; Secondary 11G05, 11F80, 11R42}
+\keywords{Birch and Swinnerton-Dyer conjecture, elliptic curves, CM fields, Artin twists, equivariant rank formula}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25494520}{December 21, 2026, 15:05 UTC}\footnotemark[1]
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove the Birch and Swinnerton-Dyer rank equality for every
+elliptic curve over every CM number field, without a descent
+hypothesis. For an elliptic curve without complex multiplication
+over a totally real or CM field $F$ we also prove the
+Birch--Swinnerton-Dyer--Deligne--Gross conjecture for every complex
+representation of $\Gal(P/F)$, whenever $P/F$ is finite Galois and
+$P$ is abelian over a totally real or CM intermediate field Galois
+over $F$. This includes arbitrary nonsolvable totally real and CM
+Galois extensions. The multiplicity of each irreducible representation
+in the Mordell--Weil group equals the central order of the corresponding
+Artin twist, with no rationality restriction on its character.
+We extend Chandler's arithmetic intersection argument by placing
+character projectors on stabilizers of embeddings, proving descent
+at individual degree-one places and then applying induction.
+The analytic inputs are completed $L$-function theorems from potential
+automorphy. The leading coefficient formula remains open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-21, 15:03 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/v1}).
+\item \textbf{2026-12-21, 15:05 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25494520}{doi:10.5281/zenodo.25494520} (latest version at \href{https://doi.org/10.5281/zenodo.25494519}{doi:10.5281/zenodo.25494519}).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+For a curve defined over a field with several conjugate embeddings,
+a rational prime may permute the embeddings. When a power returns
+to the starting embedding, it also acts on the points defined over
+a further extension. We keep this second action in the same
+calculation as the permutation. We obtain two results.
+\begin{enumerate}[label=(\roman*)]
+\item We prove the rank equality over CM fields, including
+curves with nonreal $j$-invariant and curves with all their
+complex multiplications defined over the base.
+\item For curves without complex multiplication we separate
+the individual Artin multiplicities in the towers below, even
+when distinct conjugate pairs belong to the same rational
+character orbit.
+\end{enumerate}
+A CM field is a totally imaginary quadratic extension of a totally
+real number field. Complex multiplication of an elliptic curve
+refers to its geometric endomorphism ring. These conditions are
+independent.
+
+\begin{theorem}\label{thm:cm}
+If $F$ is a CM field and $E/F$ an elliptic curve, then
+\[
+           \rk E(F)=\ord_{s=1}L(E/F,s).
+\]
+\end{theorem}
+
+For a finite Galois extension $P/F$ write $V_P=E(P)\otimes_\Z\C$,
+with the natural left action of $G=\Gal(P/F)$. We use arithmetic
+normalization for $L$-functions. For a complex representation
+$\rho$ of $G$, our twist $L(E/F,\rho,s)$ uses $\rho^\vee$ on
+$H^1$ with geometric Frobenius. Thus for arithmetic Frobenius $g$
+at a good unramified place the twisting trace is $\tr\rho(g)$.
+Replacing $\rho$ by its dual preserves the multiplicity because
+$V_P$ has a real form. It preserves the central order by the
+dual functional equation of \cite[Theorem 3.1]{GoelGRH} in the
+range of the second theorem. We include the bad factors.
+
+\begin{theorem}\label{thm:eq}
+Let $F$ be totally real or CM, and $E/F$ an elliptic curve
+without complex multiplication. Let $P/F$ be a finite Galois
+extension with an intermediate field $R$ totally real or CM
+such that $R/F$ is Galois and $P/R$ is abelian. For every
+finite dimensional complex representation $\rho$ of $G$,
+\[
+ \ord_{s=1} L(E/F,\rho,s)
+       =\dim_\C\operatorname{Hom}_G(\rho,V_P).
+\]
+The same equality holds for $E/Y$ and any representation of
+$\Gal(P/Y)$ at every intermediate field $Y$ of $P/F$.
+\end{theorem}
+
+The second theorem gives the non-CM case of the first by taking
+$P=F$. It proves the rank assertion in \cite[Conjecture 1.1]{DD}
+in the stated range. Taking $R=P$ imposes no solvability
+condition on $G$ when $P$ itself is totally real or CM.
+For example, for a cyclic quotient of order five the four
+faithful characters have the same multiplicity by rationality
+of the point representation. Knowing just the rank over all
+subfields would give the sum of their four orders, and reflection
+would identify the two orders in each conjugate pair. We prove
+equality across the pairs as well.
+
+\paragraph{Inputs.}
+We use the arithmetic intersection construction in
+\cite{OAIRH,OAIBSD,OAISha} through Chandler's simultaneous
+version \cite{Chandler}. His Theorem A treats CM curves and
+modular elliptic curves over totally real or imaginary quadratic
+fields. His Theorem B separates abelian twists for a curve
+defined over $\Q$. His work \cite{ChandlerGL} concerns modular
+abelian varieties over $\Q$. The rank theorem of \cite{GoelRank}
+treats totally real fields and certain extensions and includes
+a twist assertion under rationality of the real part of an
+induced character. We use the completed analytic theorem
+\cite[Theorem 3.1]{GoelGRH}, including for induced twists.
+The scalar subtraction of \cite[p.~31]{Chandler} uses the
+Riemann hypothesis for the Riemann zeta function via
+\cite[Lemma 3.20, p.~121]{OAIRH} and the extended Riemann
+hypothesis theorem cited there, specialized to $\Q$.
+The argument depends on these recent preprints. In particular,
+we use the comparison and realization arguments in
+\cite[\S\S2--10]{Chandler}, not just the conclusions of its
+rank theorems. We give the changes to those arguments and the
+points at which their inputs are needed.
+
+\paragraph{Organization.}
+Section~\ref{sec:analytic} supplies the prime estimates and upper
+bounds. In \S\ref{sec:directions} a subgroup of index half the
+field degree replaces the whole two-embedding group in the
+split CM case. For nonreal characters we place a different
+coefficient algebra on the stabilizer of a single embedding.
+Both constructions retain translations by the ambient group.
+Section~\ref{sec:cross-descent} uses the resulting directions to
+obtain points with prescribed actions. Section~\ref{sec:final}
+passes from cyclic groups to general $G$.
+
+\section{The field system, prime sums and the upper bound}\label{sec:analytic}
+
+We use the \emph{field} construction of \cite[\S\S2--6]{Chandler}
+even in the character calculation. There are two changes to the
+analytic inputs. A second moment replaces the cuspidal pole test
+on p.~25, and we obtain the primitive completions on pp.~31--32
+by induction. We also have to combine two operations which occur
+separately there, a permutation of embeddings and a character
+weight on a return. We give the details, specifying which parts of
+the restriction and rank comparisons we use from that paper.
+
+Suppose first that $E/F$ has no complex multiplication. Write
+$G=\Gal(P/F)$, where $F$ is totally real or CM, $R/F$ is Galois
+with $R$ totally real or CM, and $P/R$ is abelian, with $P/F$
+finite Galois. Fix a cyclic $H\le G$, and set
+\[
+ B=P^H,\qquad n=[B:\Q],\qquad h=|H|,\qquad D=[P:\Q]=nh .
+\]
+For $\chi\in\widehat H$ write $L_\chi(s)$ for the finite
+$L$-function of $E/B$ twisted to have multiplier $\chi(\sigma_w)$
+at a good unramified place $w$, with $\sigma_w$ \emph{arithmetic}
+Frobenius in $H$. Thus the line on cohomology with geometric
+Frobenius is $\chi^{-1}$. Put $r_\chi=\ord_{s=1}L_\chi(s)$.
+We shall also use the case of a CM curve over a CM field,
+taking $B=P=F$, $H=1$ and denoting the imaginary quadratic
+endomorphism field by $M$. In that case write $r=r_1$.
+
+\subsection{Primitive completions}\label{subsec:primitive}
+\begin{lemma}\label{lem:primitive}
+Each $L_\chi$ has a completion
+\[
+ \Lambda_\chi(s)=A_\chi^{s/2}\Gamma_{\C}(s)^n L_\chi(s),
+ \qquad \Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s),
+\]
+entire of order at most one, with all zeros on $\Re s=1$.
+Here $A_\chi$ includes the discriminant contribution.
+It satisfies $\Lambda_\chi(s)=\epsilon_\chi\Lambda_{\bar\chi}(2-s)$
+with $|\epsilon_\chi|=1$. In particular $r_\chi=r_{\bar\chi}$.
+Moreover
+\begin{equation}\label{eq:fullproduct}
+ L(E/P,s)=\prod_{\chi\in\widehat H} L_\chi(s).
+\end{equation}
+For the non-CM curve over either $B$ or $P$, the unitary
+symmetric square is holomorphic and nonzero at $u=1$, also
+after deleting any finite set of finite places.
+\end{lemma}
+\begin{proof}
+Use \cite[version 6, Theorem~3.1(1), \S\S3.1--3.3]{GoelGRH} over $F$
+with both cyclic towers empty, $Y=X=F$, the displayed $R,P$
+and the single exponent $1$ with twist $\Ind_H^G\chi^{-1}$.
+Use exponent $2$ with twist $\Ind_H^G 1$ for the symmetric
+square. The same choices with the trivial subgroup give the two
+untwisted assertions over $P$. The single non-CM factor qualifies
+for part (1) in each case, so the endpoint pole multiplicity is
+zero. This uses no descent of $P$ or $B$ to a field of prescribed
+signature and makes no modularity hypothesis over either field.
+
+Here is the local comparison, also used in \cite[\S5.3]{Chandler}
+and \cite[proof of Corollary~16.3]{OAIBSD}. Tensoring by the
+induced representation induces the tensor product upstairs.
+At a finite place take the monodromy kernel and then inertia
+invariants of the twisted parameter. On each inertia orbit of
+cosets, evaluation at one representative identifies invariant
+tuples with the invariants of its stabilizer on the corresponding
+summand. For a place $w$ upstairs of relative residue degree $f$,
+geometric Frobenius cycles $f$ such summands and the return
+acts by the upstairs Frobenius. Thus the determinant at $X$ is
+the upstairs determinant at $X^f$. This works with nontrivial
+inertia in both factors, since taking the invariants comes after
+tensoring. Applying the same argument to the regular representation
+of $H$ gives \eqref{eq:fullproduct}.
+
+The unitary variable for the first power is $u=s-1/2$. At a
+real place either possible finite character gives the same
+two-dimensional induced parameter. At a complex place there
+are two angular characters of weights $1,-1$. Thus the gamma
+factor is as stated, one complex gamma per embedding. The
+unitary elliptic parameter is self-dual. The dual twist uses
+$\bar\chi$, and the local epsilon factors give the asserted
+reflection upon absorbing the conductor power in the completion.
+Equivalently one may use the conductor of the induced parameter
+over $F$ with its discriminant factor. The constant has modulus
+one by conjugation and applying reflection twice. The local
+bounds of \cite[\S3.2]{GoelGRH} show that in unitary variables
+the reciprocal roots of all finite Euler polynomials have
+modulus at most one. In particular finite deletions preserve
+the symmetric-square assertion.
+
+For a CM curve use the last assertion of
+\cite[Theorem~3.1]{GoelGRH} directly over $F$. Weight one has
+no invariant part. More explicitly, all endomorphisms are
+defined over $FM$, and the two normalized CM characters there
+have nonzero angular type. If $M\subset F$, use both characters
+over $F$ in \cite[\S5.3]{Chandler}. Their primitive functions
+are complex conjugates under conjugation of the argument and
+values, so $r$ is even. There is no need for $F=M$.
+If $M\not\subset F$, the nontrivial element of $\Gal(FM/F)$
+exchanges the lines and the elliptic parameter is induced
+from one of them, as in \cite[\S3.3]{GoelGRH}.
+
+Finally the cited theorem supplies finite order. The Euler
+product and gamma factors bound the completion on $\Re s=2$,
+and reflection gives the same on $\Re s=0$. For clarity, on
+the intervening strip multiply by
+$\exp(-\delta\cos(\alpha(s-1)))$ with $0<\alpha<\pi/2$.
+The real part of the cosine grows at least as
+$\cos(\alpha)\cosh(\alpha\Im s)$, so finite order permits the
+maximum principle on expanding rectangles. Let $\delta\downarrow0$.
+Outside this strip the Euler product, Stirling's estimate and
+reflection give $\log^+|\Lambda_\chi(s)|\ll (1+|s|)\log(2+|s|)$,
+which proves the required order bound.
+\end{proof}
+
+For $\chi^2=1$ the quadratic twist $E^\chi/B$, allowing the
+trivial twist, has finite $L$-function $L_\chi$ by the same
+inertia calculation. Its symmetric square agrees with that of
+$E/B$. In the non-CM case it remains non-CM. Thus we have the
+analytic inputs for all the field problems $(A,Y)$ given by
+\[
+ (E,B),\qquad (E,P),\qquad (E^\chi,B)\quad(\chi^2=1).
+\]
+The two occurrences of $E$ mean base change. In particular the
+argument for a quadratic twist does not require the twist itself
+to come from $F$.
+
+\subsection{The restriction over a field}\label{subsec:fieldsetup}
+For one of these pairs $(A,Y)$ put $d_Y=[Y:\Q]$,
+$X_Y=\operatorname{Hom}(Y,\overline{\Q})$, with distinguished
+inclusion $o$. Choose a finite normal $L/\Q$ containing all
+conjugates of $P$, the fields of definition of the geometric
+homomorphisms among the $A^x$, their $3$-division fields and
+$M$ when present. Include any further fixed finite data and put
+$\Gamma=\Gal(L/\Q)$. Exclude a finite set $S$ of rational
+primes as in \cite[p.~3]{Chandler}, including bad reduction,
+ramification in $L$ and primes of the auxiliary isogenies.
+A dash on a prime sum omits $S$.
+
+We use the restriction categories of \cite[Chs.~4--6]{OAIRH}
+and the simultaneous construction in \cite[\S2]{Chandler}.
+Here and below we apply the indicated arguments of that paper,
+since the standing hypothesis of its Theorem A is more restrictive.
+Use one conjugate equation per embedding, keeping the labels
+even for equal equations. Choose one representative per geometric
+isogeny class and fixed isogenies to it. The unphased construction
+of \cite[Proposition~2.1 and Lemmas~2.2--2.3]{Chandler} uses
+projective lattices over fixed number fields, local saturation
+over discrete valuation rings and the product formula with complex
+weight two. The ideal representatives and unit balancing on
+pp.~3--4 are over the fixed fields of the blocks. The Gaussian
+comparison and successive graded transfer use a finite list of
+types with independent axes, one scalar width, and labels
+$g\in\Gamma$ of mass $1/|\Gamma|$, with ordinary partner
+$A^{gx}$ at column $x$. All this applies here. In particular the
+weights at infinity do not merge conjugate columns.
+
+Let $K_Y$ be the compact group of \cite[(2.2)]{Chandler},
+with probability Haar measure. Its elements consist of
+$\sigma\in\Gamma$ and a quaternionic monomial matrix with unit
+entries $u_x$ in positions $(\sigma x,x)$ satisfying
+\[
+ u_x a_{xy}(s)=a_{\sigma x,\sigma y}(\sigma s)u_y
+ \quad(s:A^y\longrightarrow A^x).
+\]
+Here $a_{xy}$ uses the chosen isogenies and the degree
+normalization there. The identity component has one free unit
+quaternion per class without CM, and one unit circle in CM.
+Write $J_Y$ for the stabilizer of $o$ and $\gamma(k)=u_o(k)$
+on $J_Y$. This homomorphism has image $\mathrm{Sp}(1)$ without
+CM, and the circle or its normalizer according as $M\subset Y$
+or not in CM, as in \cite[p.~15]{Chandler}.
+
+For an evaluation $v$ over $p\notin S$, let $\Phi_v\in K_Y$ be
+the mark of \cite[(2.3)]{Chandler}. Its finite label is arithmetic
+Frobenius $f_v$. The entry at $x$ represents the relative
+$p$-Frobenius $A^x\to A^{f_vx}$ divided by $\sqrt p$ on the
+special fibre. We use \cite[Lemmas~2.4--2.6]{Chandler} for the
+entries, joint phases and distant band estimate. The graph
+calculation uses composition, duality and good reduction for
+the finite list. The CM normalization uses the tangent embedding
+of $M$ and the action of $\sigma$ on $M$, with any number of
+isogenous columns. With phase $k$ over $g^{-1}$ the upward step is
+\[
+             (t,k)\longmapsto(t+\log p,k\Phi_v).
+\]
+It takes the arithmetic label $g$ to $f_v^{-1}g$. For $w\mid p$ put
+\[
+ f_w=[\kappa(w):\mathbb F_p],\qquad
+ 2\cos\theta_w=a_w/(Nw)^{1/2},\qquad 0\le\theta_w\le\pi,
+\]
+where $a_w$ is the trace for $A/Y$. A column over $w$ returns
+in $\Phi_v^j$ exactly when $f_w\mid j$. Its entry then has
+twice its real part equal to $2\cos((j/f_w)\theta_w)$, since
+one circuit composes the relative Frobenius maps to the
+$Nw$-Frobenius.
+
+\begin{lemma}\label{lem:primelaw}
+The conclusions of \cite[Proposition~3.1 and the first assertion
+of Corollary~3.2]{Chandler} hold for this system. In particular
+\[
+ \sum_p' \frac{\log p}{p}\,\mathbb E_p
+   \delta_{(\log p-T,\Phi_v)}\ \longrightarrow\ dt\,dk
+       \qquad(T\to\infty)
+\]
+vaguely, with the evaluation average of that proposition.
+The rank measure in time, phase and depth is $dt\,dk\,du$,
+and at width $w$ the vanishing kernel for a bounded nonnegative
+Borel profile $Q$ of bounded time support has rank
+$(w-\int Q\,dt\,dk)_+$.
+\end{lemma}
+
+\begin{proof}
+Apply the proof of \cite[Proposition~3.1, pp.~23--26]{Chandler}.
+Up to the arithmetic generation step it uses the restriction
+and distant band comparisons, the rational prime number theorem
+and compact group arguments. Denote the stationary subgroup
+by $L_*$, to distinguish it from the stabilizer $J_Y$.
+It projects onto $\Gamma$ by Chebotarev. We replace the non-CM
+cuspidal calculation. With $c_2$ the second trace moment on
+$\gamma(L_*\cap J_Y)$ as on p.~25, the test
+$d_Y1_{J_Y}(2\Re\gamma)^2$ gives
+\[
+    \sum_{\log Nw\le T}'\frac{\log Nw}{Nw}
+                  \frac{a_w^2}{Nw}=c_2 T+o(T).
+\]
+Indeed the degree-one terms are the actual test and the higher
+degrees have bounded total weight. For the normalized local
+matrix $U_w$ the trace square is
+$1+\tr(\operatorname{Sym}^2 U_w)$, by determinant one.
+Consequently $c_2$ is the limit as $\varepsilon\downarrow0$
+of $-\varepsilon Z'(1+\varepsilon)/Z(1+\varepsilon)$ for
+\[
+ Z(u)=\zeta_Y^S(u)L^S(u,\operatorname{Sym}^2 U_{A/Y}).
+\]
+This follows by partial summation, since the higher prime powers
+cost $O(\varepsilon)$ by bounded normalized eigenvalues.
+Lemma~\ref{lem:primitive} gives a simple pole of $Z$ at one.
+Thus $c_2=1$.
+
+This suffices for the rest of the subgroup argument on
+pp.~25--26. The split trace congruence modulo three gives
+infinite order, and the nonzero trace tests on each finite
+stabilizer label use the scalar commutant over $L$ for a
+non-CM curve. If this infinite image were proper, it would
+lie in the normalizer of a circle. The identity fibre lies
+in that circle by the split trace test, since every element
+of the other component has trace zero. Each remaining fibre
+of the stabilizer has a nonzero-trace lift, so each also lies
+in the circle. The closed infinite image would then be the
+whole circle, giving $c_2=2$, a contradiction. The exclusion of diagonal
+identifications uses degree-one places of $L$ and the isogeny
+theorem over $L$. For CM use instead the calculation on p.~26
+with the CM character over $L$. Each nonzero power has nontrivial
+angular type and gives zero prime mean. Hence the split trace
+law is atomless with the arcsine distribution, and the finite
+label records the action on $M$. The remaining phase generation,
+passage to fixed windows and interpolation on pp.~26--27 use
+precisely these subgroup conclusions. In particular simultaneous
+split windows with all normalized traces in a fixed nonempty
+open interval inside $(-2,2)$ have positive limiting weight
+because there is one independent trace per geometric class, just one
+for CM. This uses the identity fibre of $L$.
+\end{proof}
+
+Thus \cite[Proposition~4.1 and Lemma~4.2]{Chandler} apply on
+$\R\times K_Y$. The bi-invariant metric there is obtained from
+the finite coordinate and the operator norm. All rows at a
+prime use one evaluation. The packet argument pulls back by
+powers of the displayed step and uses the rank formula just
+proved. The wave estimates apply to any fixed finite-dimensional
+two-sided translation space of continuous real mean-zero tests.
+
+\subsection{Returns with a character}\label{subsec:returns}
+Take $(A,Y)=(E,B)$, put $K=K_B$, $J=J_B$ and let $J_0$
+fix $P$ pointwise through the finite label. Restriction of that
+label gives $\pi:J\to H$ with kernel $J_0$, since $P/B$
+is Galois. Thus $[K:J]=n$ and $[K:J_0]=D$. Without CM the map
+$(\gamma,\pi):J\to\mathrm{Sp}(1)\times H$ is onto since the finite
+labels cover $H$ and the identity component, contained in $J_0$,
+has a free quaternion factor at $o$.
+No product decomposition of $K$ is asserted.
+
+For $p\notin S$ define
+\begin{equation}\label{eq:twistedcycles}
+ c_{\chi,p,j}=\sum_{\substack{w\mid p\\ f_w\mid j}}
+ 2f_w\cos((j/f_w)\theta_w)\,\chi(\sigma_w)^{j/f_w},
+ \qquad W_{p,j}=p^{-j/2}\log p.
+\end{equation}
+Then $W_{p,j} c_{\chi,p,j}$ is the coefficient at $j\log p$
+in $-L_\chi'/L_\chi(1+z)$, with exponential $e^{-zj\log p}$.
+This follows by expanding the Euler factors, since
+$\log Nw=f_w\log p$. Write $U_\chi(k)=\chi(\pi(k))\gamma(k)$
+on $J$ in the two-dimensional complex realization of the
+quaternions, and extend by zero to $K$.
+For $C=l^{-1}\Phi_v^j l$ one has
+\begin{equation}\label{eq:angularreturn}
+ \int_{K^2}\tr\big(U_\chi(k)^*U_\chi(kC)\big)\,dk\,dl
+       =n^{-2}c_{\chi,p,j}.
+\end{equation}
+Indeed integration in $k$ gives $n^{-1}\tr U_\chi(C)$.
+The embedding $lo$ is uniform. A column $lo$ over $w$ returns
+exactly for $f_w\mid j$, and there are $f_w$ possible starts.
+If $\tau$ is the finite label of $l$, then on a return
+$\tau^{-1}f_v^{f_w}\tau$ restricts to $\sigma_w$ on $P$
+because it is arithmetic Frobenius at a place over $w$, independent
+of that choice since $H$ is abelian. Its $(j/f_w)$-th power
+gives the finite part of $C$ on $P$. Conjugating the quaternion
+entry preserves its real part. This proves
+\eqref{eq:angularreturn} for every evaluation, including when
+$B/\Q$ is not normal. In particular the label convention gives
+$\chi(\sigma_w)$ on the upward return.
+
+For intervals $I,I'$ put
+$L_{p,j}(I,I')=|I\cap(I'-j\log p)|$. We also use the following
+formulas for any of the field problems, with the trivial
+character and $B,n$ replaced by $Y,d_Y$.
+\begin{proposition}\label{prop:rectangles}
+For bounded intervals in either order,
+\begin{align*}
+ -\sum_{p,j\ge1}' W_{p,j}
+ \big(c_{\chi,p,j}L_{p,j}(I,I')
+  +\overline{c_{\chi,p,j}}L_{p,j}(I',I)\big)
+ =r_\chi |I||I'|+O(1+\min(|I|,|I'|)).
+\end{align*}
+The estimate allows reversing the lags, one further prime
+deletion and weights $1+O(1/p)$. For disjoint sufficiently
+short intervals, $I$ first, the forward sum is bounded.
+In the untwisted case replacing each $2\cos\theta$ at the
+return angle by
+\[
+ \mathbb E\big[u(X)v(X\cos\theta+X'\sin\theta)\big],
+ \qquad X,X'\ \text{independent }N(0,2),
+\]
+changes that short sum by $O(e^{-b_0^2/8})$ for arbitrary
+probability mixtures $u,v$ of symmetric clippings at radii
+at least $b_0$.
+\end{proposition}
+
+\begin{proof}
+For short intervals the proof of \cite[Lemma~5.1]{Chandler}
+through (5.1) uses the preceding wave estimates and the
+rational scalar subtraction of \cite[(11.7)--(11.10)]{OAIRH}.
+The real and imaginary parts of entries of $U_\chi$ belong to
+a fixed finite-dimensional two-sided translation space
+because they are matrix coefficients of the representation induced
+from $J$, using the identity coset on both sides. They have
+mean zero by the simultaneous scalar $-1$ over the identity.
+Thus (5.1) applies, and summing the entry tests gives
+\eqref{eq:angularreturn}. For the clipped estimate use the
+field calculation of that lemma with a common Gaussian vector
+in $\R^4$. The two inner products at a return have variance
+two and covariance $2\Re\gamma(C)$. After dividing by the
+length of the vector the clipped bound in (5.1) is uniform.
+The difference is supported on lengths exceeding $b_0$, and
+the restoring factor is the squared length. Its expectation
+on this tail is $O(e^{-b_0^2/8})$. This argument only requires
+the untwisted field group.
+
+For the long intervals we use the argument of
+\cite[Proposition~5.2]{Chandler}, now with the coefficients
+\eqref{eq:twistedcycles}. With all primes restored by the
+primitive logarithmic derivative, put
+\[
+ T(x)=-\sum_{p,j\ge1} W_{p,j}c_{\chi,p,j}(x-j\log p)_+
+ \quad(x\ge0),\qquad T(-x)=\overline{T(x)}.
+\]
+Its positive half-line Laplace transform is
+$(L_\chi'/L_\chi)(1+z)/z^2$ for $\Re z>1/2$.
+By Lemma~\ref{lem:primitive} the Hadamard product has genus
+at most one and its off-centre zeros $1+i\tau$ satisfy
+$\sum_{\tau\ne0}|\tau|^{-2}<\infty$ with multiplicities.
+After removing the central zero, each regularized zero term
+inverts to $(e^{i\tau x}-1)/(i\tau)^2$. The gamma derivative
+after subtraction of its constant similarly gives a bounded
+sum of multiples of $(1-e^{-mx})/m^2$, $m\ge1$. These series
+converge absolutely and uniformly on $x\ge0$, justifying
+inversion by uniqueness. Thus for some complex $c$,
+\[
+ T(x)=r_\chi x^2/2+(\Re c)|x|+i(\Im c)x+O(1).
+\]
+For $I=(a,b)$ and $I'=(c',d')$ the difference
+$T(d'-a)-T(c'-a)-T(d'-b)+T(c'-b)$ gives the two lags. The absolute-value term costs at most
+$2|\Re c|\,|I\cap I'|$. Reversal follows by conjugation.
+The normalized local bound gives $|c_{\chi,p,j}|\le2n$ even
+at the restored primes. One deletion costs at most
+$4n\min(|I|,|I'|)\log p/(\sqrt p-1)$, summable with the extra
+factor $1/p$. For the clipped short estimate the same
+modifications are allowed by the uniform bound in (5.1).
+\end{proof}
+
+\subsection{The upper rank comparison}\label{subsec:upper}
+\begin{proposition}\label{prop:analyticupper}
+For each of the listed field problems,
+\[
+ \rk A(Y)\le\ord_{s=1} L(A/Y,s).
+\]
+Consequently $\rk E(P)\le\sum_{\chi\in\widehat H}r_\chi$,
+and for every real character the multiplicity in
+$E(P)\otimes_{\Z}\C$ is at most $r_\chi$.
+\end{proposition}
+\begin{proof}
+We use the field proof of \cite[Proposition~6.1]{Chandler}
+separately for each pair, including $Y=P$. In particular we
+do not treat $P/\Q$ as abelian. Write $m=\rk A(Y)$ and
+$r_Y=\ord_{s=1}L(A/Y,s)$. The case $m=0$ follows from
+holomorphy. We specify the inputs to that comparison for $m>0$.
+
+In \cite[\S\S6.1--6.3]{Chandler} use all $d_Y$ conjugate
+lattices formed from lifts of a basis modulo torsion, with
+the same division multiplier on each. The fixed normal base
+contains the conjugates, the indicated torsion and the
+dyadic semistable extensions, obtained locally and then by
+approximation and normal closure. The common field also
+includes the division and frame data of every row and the
+indicated roots of units. Conjugation permutes the list and
+an embedding stabilizer fixes its point lattice pointwise.
+Thus the normality and root discriminant estimates there
+apply to the auxiliary field. Unit balancing uses the
+weighted average over the embeddings. The sign masks in
+the activation and clock arguments use only the permutation
+$b\mapsto f_v^j b$ at a crossing of order $j$, so
+for each output $a$ there is exactly one input $b$ for
+each $v$. This is the partition needed before joining
+minima. The number of masks is fixed independently of
+the growing auxiliary field.
+
+For \cite[\S6.4]{Chandler} use Lemma~\ref{lem:primelaw}
+with the fixed normal field enlarged as needed. Take the
+angle tolerance near zero fixed before choosing the split
+interpolation windows and then let it decrease. Likewise
+for \cite[\S6.7]{Chandler}, for each fixed band length $L_0$
+choose a split rational prime $p_*$ with $\log p_*>20L_0$
+and all normalized traces smaller in absolute value than
+$e^{-L_0}$. Neither use requires a shrinking-window theorem.
+
+Use the fixed-prime law and section minimum of
+\cite[\S\S6.5--6.6]{Chandler}, with the full set of rational
+primes outside the exclusions. The distinguished row has
+fraction $1/d_Y$. Conditional on that row the evaluation
+over $w$ has weight $f_w/d_Y$ at an unramified prime.
+It is active again at lag $j$ exactly for $f_w\mid j$.
+The joint fraction is therefore
+$f_w1_{f_w\mid j}/d_Y^2$. On successive visits the velocity
+satisfies the recurrence with characteristic polynomial
+$T^2-2\cos\theta_w\,T+1$, by the return Frobenius above.
+These are exactly the activity and recurrence inputs there.
+The full square comparison multiplies by $d_Y^2$, leaving
+the coefficient $f_w$ in \eqref{eq:twistedcycles}.
+
+Specifically, the two gain bounds in \cite[\S6.8]{Chandler}
+(equation (6.3) and the bound on $NW_j$ before averaging)
+give, with the scales of its \S6.7 and a fixed positive integer $\lambda$,
+\[
+ 2me^{-m/\lambda}(1+p_*^{-1})-o(1)
+ \le (1+5/N)\big(m A_\lambda+\mathbb E Q_Y+o(1)\big),
+ \qquad A_\lambda=\tfrac{\lambda}{2}(e^{2/\lambda}-1).
+\]
+Here $N$ is the number of updates, tending to infinity,
+and $Q_Y$ is the prime term of that comparison. The averaging
+in \S6.8 uses the clipped estimate of
+Proposition~\ref{prop:rectangles} for first powers, where
+only degree-one places occur. Higher powers use the
+recurrence and marginal bounds. In particular at zero trace
+the independent shift by one full return cancels odd lags.
+The rational scalar subtraction is unchanged. The linear
+correlation uses the profile
+$(1_I+p_*^{-1}1_{I-2\log p_*})/L_0$ with $|I|=L_0$.
+Applying Proposition~\ref{prop:rectangles} to its four pairs
+of intervals gives $\mathbb E Q_Y=r_Y(1+p_*^{-1})^2+o(1)$
+by the final calculation on p.~57. Thus
+$2me^{-m/\lambda}\le mA_\lambda+r_Y$ as $L_0\to\infty$.
+Sending $\lambda$ to infinity through the integers proves the inequality.
+
+Finally use \eqref{eq:fullproduct}. For a real $\chi$ the
+twisting isomorphism over $P$ identifies the $\chi$-space
+with $(E^\chi(P)\otimes_{\Z}\C)^H=E^\chi(B)\otimes_{\Z}\C$
+by finite averaging. Apply the field inequality to this twist.
+\end{proof}
+
+\section{From local coefficients to directions on the full group}\label{sec:directions}
+
+We use the right action $R_k f(x)=f(xk^{-1})$, convolution with
+Haar probability, and $f^*(x)=f(x^{-1})$ for real functions.
+Write $\Hh$ for the quaternions, with
+$\langle z,w\rangle=\Re(\bar z w)$. We need two types of directions.
+In each field calculation for $(A,Y)$ temporarily denote the
+curve by $E$ and put $P=B=Y$, $n=D=[Y:\Q]$, $K=K_Y$, $J=J_Y$.
+Write $r$ for its central order. This includes a quadratic twist
+when used for a real character. In the character
+calculation we keep the notation of \S\ref{subsec:returns}.
+
+\begin{proposition}\label{prop:axes}
+The direction construction of \cite[\S7]{Chandler} gives the following
+lists, with its simultaneous vertical and horizontal realizations.
+The ambient space $W$ is a finite dimensional real inner product
+space with commuting left quaternion and right $K$ actions, isometric
+for unit scalars and for $K$.
+\begin{enumerate}[label=(\roman*)]
+\item In the field case there are $r$ real orthonormal vectors $\xi_i$
+such that $\xi_i k=\gamma(k)\xi_i$ for $k\in J$.
+\item For a nonreal $\chi$ there are $r_\chi$ vectors $\xi_i$ in a
+left quaternionic, right $J$-invariant subspace on which $J$ acts
+through $(\gamma,\pi)$. Using $a$ for the action of $(1,a)$, we have for $k\in J$ and $a,a'\in H$
+\[
+ \xi_i k=\gamma(k)\big(\xi_i\pi(k)\big),\qquad
+ \langle \xi_i a,\xi_j a'\rangle=\delta_{ij}\Re\chi(a(a')^{-1}).
+\]
+\end{enumerate}
+\end{proposition}
+
+We prove the proposition in the following steps. We take the
+corresponding list empty at order zero.
+
+\subsection{The energy of coefficients supported on a subgroup}
+
+For any open subgroup $U$ of $K$ let
+\[
+  I_U f=[K:U]\,1_U f
+\]
+denote scaled extension by zero. It preserves convolution, involution
+and translation by members of $U$. Indeed at $x\in U$ the convolution
+integral over $K$ has just $1/[K:U]$ times the mass of the same
+integral over $U$, and at $x\notin U$ its integrand vanishes.
+Pullback from a compact quotient also preserves these operations.
+We keep $K$ in the comparisons, including translations by elements
+outside $U$.
+
+In the field case put $d=\dim_{\R}\operatorname{span}\gamma(J)$.
+For $q$ in this span use
+\[
+ F_q=I_J\big(d\langle\gamma,q\rangle\big).
+\]
+In the character case, for $q=(q_a)_{a\in H}\in\Hh[H]$ use
+\[
+ F(q)(k)=4D\,1_J(k)\langle\gamma(k),q_{\pi(k)}\rangle .
+\]
+The two definitions use the same $K$ convention but the degrees
+of the row spaces differ. The single-entry functions have mean
+zero. The second moment of $\gamma$ is $I/d$ in the field case,
+including the equal mixture of the two circles in orthogonal planes
+when the endomorphisms do not split. In the character case the
+conditional second moment at each label is $I/4$. Integrating the
+two linear functions in a convolution gives
+$F_q*F_v=F_{qv}$ and $F(q)*F(v)=F(qv)$, using the ordinary group
+algebra product in the latter. The involution is quaternion
+conjugation with inversion of the finite label.
+
+Let $\mathcal A$ be the span of the double translates of the indicated
+functions. It is a finite dimensional space of matrix coefficients
+by induction from an open subgroup. It is closed under involution
+and convolution on either side by integrable functions.
+The quadratic form $\mathcal B$ of \cite[Lemma 7.1]{Chandler} on this
+space is invariant under both translations and involution, and
+\begin{align}
+ \mathcal B(F_q)&=\tfrac d4 r|q|^2,\label{eq:fieldcost}\\
+ \mathcal B(F(q))&=\sum_{\psi\in\widehat H}r_\psi
+       \left\|\sum_a\psi(a)q_a\right\|^2.\label{eq:charcost}
+\end{align}
+The norm in the last line is the Hermitian norm on the four
+complex coordinates. Here is the verification of the change in
+Lemma 7.1. In its averaged quadratic term on p.~58, fix the
+rational prime, evaluation and lag $j$. Write $C=l^{-1}\Phi_v^j l$.
+Both supports can meet only for $C\in J$. In the field case the
+integral over $k$ is then $dn|q|^2\Re\gamma(C)$. The average over
+$l$ gives $(d/2)|q|^2c_{1,p,j}$ by counting starts on returning
+cycles. In the character case first fix $lJ$ and average over the
+remaining right $J$-translation of $l$. This conjugates $\gamma(C)$
+by a uniform unit quaternion and leaves $\pi(C)$ fixed by
+commutativity of $H$. Integration in $k$ and this averaging give
+\[
+ 4D\Re\gamma(C)\sum_{a\in H}\langle q_a,q_{a\pi(C)}\rangle .
+\]
+In particular there is no conditioning on the splitting of $p$.
+Averaging over $lJ$ gives a factor $f_w/n$ per returning place.
+Finite Fourier inversion of the autocorrelation supplies $1/h$,
+and the answer is
+\[
+ 2\sum_{\psi\in\widehat H}\Re c_{\psi,p,j}
+         \left\|\sum_a\psi(a)q_a\right\|^2 .
+\]
+We used one and the same array on both sides, so inverting the
+finite label does not change the answer.
+
+For clarity, use these calculations with the same real time function
+$u=\sum_I s_I1_I/|I|$ on both entries, $|I|\ge1$. The forward
+integral is half the sum over both orientations. By
+Proposition~\ref{prop:rectangles}, the signed quadratic term $S$
+of that proof on $u f$ equals the corresponding right side of
+\eqref{eq:fieldcost} or \eqref{eq:charcost} times $(\int u)^2$,
+up to $O_f((\sum_I |s_I|/\sqrt{|I|})^2)$. The same bound holds on
+each double translate. This is the only prime evaluation needed
+there. Indeed the short-wave comparison on pp.~57--58 takes
+place on the finite dimensional span enlarged by constants and
+pairwise products. The scalar part is constant on all of $K$.
+Nonnegativity of the energy gives $S(X)\ge -C\Delta_X^2$ for the
+signed sum $X=\sum_I f_I1_I/|I|$, with
+$\Delta_X=\sum_I\|f_I\|_\infty/\sqrt{|I|}$. Applying the resulting
+polarized inequality to differences of normalized long intervals
+on a basis of translates gives the common bilinear limit of p.~59.
+The comparison with an opposite long wave uses every member of
+$\mathcal A$ with either sign, available by adding a constant
+majorant on $K$. Thus the two-sided energy estimate of that lemma
+holds on the full translate space, even though we evaluated it
+only on the indicated coefficients.
+
+\subsection{The pair of embeddings in the split CM case}
+
+Use the ordinary $F_q$ when $d=4$. If $d=2$, the imaginary
+quadratic endomorphism field $M$ is contained in $B$, which in
+this application is CM. Write $B^+$ for its totally real subfield
+of index two. The two embeddings $o,co$ above the distinguished
+embedding of $B^+$ are interchanged by complex conjugation $c$.
+Let $K_0$ fix that embedding of $B^+$, so $[K_0:J]=2$ and
+$[K:K_0]=n/2$. In particular $J$ is normal in $K_0$. The
+two Hecke factors have equal central orders by complex conjugation,
+so $r$ is even.
+
+Here we give the local version of \cite[\S7.2]{Chandler}.
+The two conjugate curves are isogenous over the algebraic closure
+by complex multiplication (their period lattices are homothetic
+up to commensurability). Choose an isogeny
+$\phi:E^{co}\to E$ of degree $a_0$. Then
+$\phi\,{}^c\phi=[a_0]$ since its differential in conjugate bases
+is positive real and its degree is $a_0^2$. Identify the two
+frames by $\phi/\sqrt{a_0}$. In the Hom equation
+\cite[(2.2)]{Chandler} both $\phi$ and ${}^c\phi$ now have scalar
+coordinate $\sqrt{a_0}$. Thus a lift of $c$ exchanges the frames
+with equal entries in $\mathbf j\,\mathrm U(1)$ and squares on
+the pair to $-I$. If the two entries over $J$ are $z,w$, their
+ratio belongs to a finite subgroup $\Delta$ of the circle, being
+determined by the finite component in the same equation. For
+fixed ratio, $z$ is Haar uniform because the connected circle
+acts on both entries.
+
+If $\Delta=1$, read the common entry on the diagonal or the
+exchanging coset as $\gamma'$ on $K_0$. This is a homomorphism
+onto the normalizer of the circle. Use
+$I_{K_0}(4\langle\gamma',q\rangle)$. For complex $q$ this is
+exactly $F_q$, since $4[K:K_0]=2n$. The missing two real
+coordinates are translates. Invariance of the quadratic form
+under both right circle multiplication and right $\mathbf j$
+makes it scalar on $\Hh$ (a symmetric left quaternion multiplier
+is real). Its value is $(r/2)|q|^2$.
+
+If $\Delta\ne1$, change the second frame by $\mathbf j$. The
+representation $T$ of $K_0$ on the two frames now has diagonal
+image $(z,\zeta\bar z)$, $\zeta\in\Delta$, on $J$, and its other
+coset is antidiagonal. Put
+\[
+ G_X=I_{K_0}\big(4\Re\tr(T^*X)\big),\qquad X\in M_2(\C).
+\]
+For the diagonal entries the mixed moments vanish by averaging
+$z^2$ and $\zeta$ respectively. The antidiagonal coset gives the
+same result. Each real coordinate has second moment $1/4$
+including its coset mass in $K_0$. Thus $G_X*G_Y=G_{XY}$,
+$G_X^*=G_{X^*}$ and $R_kG_X=G_{XT(k)}$ on $K_0$. For complex
+$q$, $G_{qE_{11}}=F_q$. Left and right translations give every
+entry. The diagonal image contains all scalar matrices $\eta I$
+with $\eta^2\in\Delta$, hence a nonreal one. The operator of the
+invariant quadratic form is therefore complex linear. The two
+diagonal circle actions separate the four matrix units, and the
+exchanges act transitively on them. By \eqref{eq:fieldcost},
+\[
+            \mathcal B(G_X)=(r/2)\tr(X^*X).
+\]
+In particular neither case incurs a further factor $[K:K_0]$.
+
+\subsection{The complex character block}
+
+For $\chi\ne\bar\chi$ let $e=e_\chi+e_{\bar\chi}$ in $\R[H]$,
+where $e_\chi=h^{-1}\sum_a\overline{\chi(a)}[a]$.
+Evaluation at $\chi$ identifies $e\Hh[H]$ with $M_2(\C)$
+using complexification of
+\[
+ \iota(z+w\mathbf j)=
+ \begin{pmatrix}z&w\\-\bar w&\bar z\end{pmatrix}.
+\]
+The quaternion units are a complex orthonormal basis for the
+normalized Hilbert--Schmidt inner product. With
+$\tau=\tr/2$, \eqref{eq:charcost} gives $2r_\chi\tau(X^*X)$
+on this block because the two Fourier vectors are coordinatewise
+conjugate and $r_\chi=r_{\bar\chi}$. For $k\in J$ right translation
+on the evaluated complex block acts by right multiplication by
+$\iota(\gamma(k))\chi(\pi(k))$. Indeed the coefficient on label
+$a$ becomes $q_{a\pi(k)^{-1}}\gamma(k)$ before evaluation.
+In particular, for each $a\in H$ choose a lift of $(1,a)$.
+These lifts need satisfy the group law only modulo the kernel of
+$(\gamma,\pi)$.
+
+\subsection{Realization and multiplicities}
+
+We spell out how the direction argument of \cite[\S\S7.3--7.6]{Chandler}
+is used. In the next table $U$ is the subgroup denoted by $P$ in
+that argument, $\gamma_0$ its scalar map, and $b$ the multiplier
+of the squared norm on the coefficient algebra. In the matrix
+cases the quaternion subalgebra is given by $\iota$.
+\[
+\begin{array}{c|c|c|c}
+ \text{coefficients} & b & U & \gamma_0\\ \hline
+ d=4 & r & J & \gamma\\
+ d=2,\ \Delta=1 & r/2 & K_0 & \gamma'\\
+ d=2,\ \Delta\ne1 & r & \ker(\det T|_J)&\gamma|_U\\
+ e\Hh[H] & 2r_\chi & J_0 & \gamma|_{J_0}
+\end{array}
+\]
+Each $U$ is open of finite index, and $b$ is a positive integer
+whenever the list is needed. In the last two cases $b/2$ is an
+integer too. In each row the coefficient of $q$ translated by
+$k\in U$ is the coefficient of $q\gamma_0(k)$. The connected
+scalar group has a continuous homomorphic section in the identity
+component. Indeed in the non-CM case vary the quaternion of the
+distinguished isogeny class, leaving the others fixed, and in
+the CM case vary the common circle. The normalized Hom matrices
+at the identity are real in the first case and complex in the
+second. These choices respect the Hom equation \cite[(2.2)]{Chandler}.
+
+In this use of the construction, the volume comparison and the
+Gram space use all of $K$. The ordinary scalar placements use
+the open subgroup $U$, and the paired tests use lifts with finite
+scalar image. Passage to a quotient in the multiplicity argument
+will take place only on the span for the relevant subgroup.
+The part of the construction we import ends just before the
+multiplicity argument in the proof of \cite[Proposition 7.3]{Chandler}.
+It produces a real space $V$ of dimension $m_0=4b$ inside
+$W=\Hh(VK)$, with its joint Gram realizations. On $V$ the
+preimage of the connected scalar units acts on the right by
+the corresponding scalars. In particular $\ker\gamma_0$ fixes
+$V$. For the additional scalar translations $a$ in a matrix
+block with scalar image $\eta(a)I$, the orthogonal action
+has compressed trace
+\begin{equation}\label{eq:compressed}
+ \sum_{\ell=1}^{m_0}\langle v_\ell a,v_\ell\rangle
+       =m_0\Re\eta(a)
+\end{equation}
+on any orthonormal basis of $V$. The action need not preserve
+$V$ for this equation. We give details of the applicability of
+these steps, since using a construction on a subgroup in place
+of $K$ could change the rank.
+
+\begin{enumerate}[label=(\alph*)]
+\item The moment comparison of \cite[\S7.3, pp.~60--65]{Chandler}
+uses the full translates in $\mathcal A$, a focus of its actual
+Haar mass, and the two-sided bound of Lemma 7.1. Common translation
+is isometric for $\mathcal B$ and reversal acts by star.
+Products and elimination of moments inside a chosen block
+use its convolution product. Scaled extension preserves that
+product, including the identity of the block. The scalar shifts
+still use the entire band over $K$. Hence the width of a matrix
+diagonal $X$ is $b\tau(X)$ and the exponent of the complex
+determinant is $b/2$. The comparison uses positivity of the
+whole Hermitian array. No diagonal block has been replaced
+by its scalar trace inside a positivity test.
+\item In the ordinary chart and the extra tests of
+\cite[\S7.4]{Chandler}, the placements use compact translations
+in $U$ and then one additional lift per letter. Kernel lifts
+leave the coefficient unchanged. The extra images in the
+matrix rows are the finite sets $\{\eta I:\eta^2\in\Delta\}$
+and $\chi(H)I$, respectively. Use the full preimage of the
+scalar group under $T$ in $K_0$ in the former case and of
+$\{1\}\times H$ under $(\gamma,\pi)$ in $J$ in the latter.
+Both are compact groups. In particular the relative translation
+$a'a^{-1}$ obtained by common right translation on pp.~73--74
+is among the allowed lifts, even if the initially selected
+representatives are not closed under multiplication.
+For a list of such images write
+$\eta_i=c_i+\mathrm i s_i$. The mean of the two outer products
+of $(x_i\eta_i)$ and $(x_i\bar\eta_i)$ is the sum of those of
+$(c_i x_i)$ and $(s_i x_i)$, in quaternion coordinates.
+Thus the paired inequality of that subsection applies to the
+actual lifts and their inverses. It needs scalar action on the
+block and a common translation on each previously formed
+relation. It requires no commutation of the lifts in $K$.
+The extra finite choices preserve the bounded quadrature,
+the anchor ranks and the common selections used there.
+\item Consequently the ordinary grading and metric calculation
+of \cite[\S\S7.5--7.6]{Chandler} uses the same parameter $b$,
+including the number $4b$ of marks. In its last trace calculation
+the two opposite tests give the real part of the scalar, hence
+\eqref{eq:compressed} by (7.2) there. For the full Gram space
+one keeps the constant pretranslations by all of $K$ as on p.~74.
+Two compact sequences with the same limit can be translated
+back into the preimage of the connected scalar group because
+it is open. The section above factors the translated sequences
+into connected and kernel parts. This is the duplicate test
+of that proof, giving the continuous right action. Finitely
+many cosets and finite dimensionality of the scalar span give
+finite dimensionality. In particular the diagrams for the two
+placements, obtained before the choice of axes on p.~74,
+are retained for any fixed finite list of translates.
+\end{enumerate}
+
+For example, put $N=\ker(\gamma,\pi)$ in the character case.
+For lifts $a,a'$ of pure finite labels and a member $k$ of $J_0$
+the three operations in the proof of \cite[Proposition~7.3]{Chandler}
+are summarized by
+\[
+\begin{aligned}
+ \langle v a,w a'\rangle &=\langle v,w(a'a^{-1})\rangle,\\
+ (\gamma,\pi)(k)&=(1,1)\ \Longrightarrow\ v k=v,\\
+ W_J&=\Hh(VJ),\qquad x k'=x\quad (x\in W_J,\ k'\in N).
+\end{aligned}
+\]
+Here $v,w\in V$. The second line is the kernel part of the
+duplicate test, and the last follows by normality in $J$.
+We finish the proof of Proposition~\ref{prop:axes}. In the first
+and last rows of the table use $W_J=\Hh(VJ)$.
+In the first row the kernel of $\gamma$ fixes this space by
+normality in $J$. The full unit quaternions act on the right,
+or in the nonsplit CM case the normalizer acts with the circle
+acting by its usual real two-dimensional representation on each
+summand. Indeed, in the latter case translating by the other
+coset reverses that circle. The other coset supplies a unit
+squaring to $-1$ and conjugating the circle by inversion. In
+both cases this gives a right quaternion module commuting with
+the left one. For the full unit group the real linear relations
+between its scalars hold on $V$ and then on all its translates
+by conjugation. A quaternion bimodule is $\Hh\otimes_{\R} U_1$,
+where $U_1$ is the subspace on which left and right scalar actions
+agree, by $\Hh\otimes\Hh^{\mathrm{op}}\simeq M_4(\R)$.
+Thus $\dim_{\R} U_1\ge m_0/4=r$.
+
+In the last row the joint kernel of $(\gamma,\pi)$ fixes $W_J$
+for the same reason. The two factors now commute on $W_J$.
+The real linear relations of the connected quaternion units on
+$V$ therefore hold also on every finite-factor translate of $V$,
+and on their left quaternionic span.
+The projection onto the pair $\chi,\bar\chi$ is
+\[
+             \frac2h\sum_{a\in H}\Re\chi(a)[a].
+\]
+Its compressed trace on $V$ is $m_0$ by \eqref{eq:compressed}
+and $\chi^2\ne1$. An orthogonal projection with this trace
+fixes $V$ pointwise, hence it fixes $W_J$ by commutation.
+In the quaternion decomposition, $\dim_{\R}U_1\ge 2r_\chi$,
+and $a$ acts there as $\Re\chi(a)+S\Im\chi(a)$ for an orthogonal
+complex structure $S$. Take $r_\chi$ orthonormal complex axes
+in $U_1$. Their real unit vectors have the asserted Gram law.
+
+For the two remaining rows use $W_0=\Hh(V K_0)$. In the common
+entry case right multiplication by $\mathbf i$ is defined on this
+space since the kernel of $\gamma'$ is normal in $K_0$ and the
+exchange inverts the circle. Write $L_i,R_i$ for the left and
+right complex structures. Left multiplication by $\mathbf j$
+exchanges the two eigenspaces of $-L_i R_i$. The positive one
+has dimension at least $m_0/2=r$, and on it the actions of
+$J$ and its first entry agree.
+
+In the remaining matrix case $\ker T$ fixes $W_0$, since it lies
+in $\ker\gamma_0$ and is normal in $K_0$. The scalar group
+$C_0=\{\eta:\eta^2\in\Delta\}$ acts through its conjugate pair
+of natural characters. Indeed apply \eqref{eq:compressed} to
+the projection $(2/|C_0|)\sum_{\eta\in C_0}\Re\eta\,[\eta I]$,
+using $\sum_{\eta\in C_0}\eta^2=0$ and centrality on $W_0$.
+Write $S$ for its complex structure and $R_i$ for the action of
+$\operatorname{diag}(i,-i)$. The determinant-one circle acts
+by $\cos t+R_i\sin t$ since the exchange reverses that circle.
+The involutions $-L_i S,-R_i S$ commute. Left multiplication by
+$\mathbf j$ reverses just the first and the right exchange just
+the second. Their simultaneous positive space has dimension
+at least $m_0/4=r$. A diagonal element is a scalar times
+$\operatorname{diag}(z,\bar z)$, $|z|=1$, so on this space it
+acts by its first entry on the left. This proves the proposition.
+In particular the normality used in the last two arguments is
+only inside $K_0$. The resulting vectors still belong to $W$
+with all its $K$-translations.
+
+\section{Crossings at individual places and descent}\label{sec:cross-descent}
+
+There are two different indices in the passage from directions to points.
+A row specifies an embedding of the extension over the ground curve.
+A local summand specifies a place at which the row is evaluated.
+We will need the action on rows \emph{on each summand}, even when
+different summands at the same rational prime give different permutations.
+Below a row is indexed by $a\in H$ and a summand by a place
+$w$ of $B$. The part $\Omega_a$ is the phase mask for row $a$.
+
+We follow \cite[\S\S8--10]{Chandler}. We use its field and character
+arguments together and specify the changes below. In particular, we
+use the proofs of the comparison statements there with the hypotheses
+on the restriction system and the directions verified here. The
+number-field conclusions of its Theorems A and B alone would not
+give these comparisons.
+
+\subsection{Data and normalization}
+
+In the character calculation let $P/B$ have cyclic group $H$, write
+$n=[B:\Q]$, $h=|H|$, $D=nh$, and take a nonreal character $\chi$ of $H$.
+In the field calculation for $(A,Y)$ we locally write $E=A$,
+$B=P=Y$, $n=D=[Y:\Q]$, $H=\{1\}$, $h=1$, $\chi=1$.
+This includes $A=E^\chi$ over the original $B$ for a sign character,
+with the twist made before adopting the local notation. Use a model and the two Weierstrass pencils over $B$.
+Fix a normal auxiliary field over $\Q$ containing the labels, as in
+\cite[\S2]{Chandler}. Write $J$ for the stabilizer of the distinguished
+embedding of $B$ in the compact group $K$. On $J$ write $\pi(k)$ for
+restriction of its finite component to $P$, with kernel $J_0$, and
+$\gamma(k)$ for its unit quaternion on the distinguished curve.
+All rows over the distinguished embedding of $B$ use this same
+curve. Where there are repeated copies of the curve, choose identical
+frames on them. The Hom equation \cite[(2.2)]{Chandler} for the
+identity map then gives the same quaternion on each copy.
+
+For an arithmetic label $g$ the finite component of the phase is
+$g^{-1}$. Thus the part for arithmetic row $a\in H$ is
+\[
+ \Omega_a=\{k\in J:\pi(k)=a^{-1}\},\qquad
+ \operatorname{Haar}_K(\Omega_a)=1/D .
+\]
+We use the whole compact group for translations. Neither $J$ nor
+$J_0$ has to be normal in $K$. Only $J_0\triangleleft J$ is used.
+
+Take the directions $\xi_i$ from the preceding construction, with
+$i=1,\ldots,r_\chi$ in the character case and $i=1,\ldots,r$ in the
+field case, where $r$ is the central order over $B$. We may omit an
+empty list. Use one vertical direction $\xi_i$ and the horizontal
+list with first marks
+\[
+ \zeta_{i,a}=\xi_i a^{-1},\qquad
+ \langle\zeta_{i,a},\zeta_{j,b}\rangle
+      =\delta_{ij}\Re\chi(a^{-1}b).
+\]
+Here the action on the right uses the finite factor of the representation
+on the subspace constructed above. In the field case simply take
+$\zeta_{i,1}=\xi_i$. Write $e_1,\ldots,e_4$ for the standard
+quaternion units. Each individual quartet $e_j\zeta_{i,a}$ is real
+orthonormal. At logarithmic frequency $x$ and phase $k\in\Omega_a$
+the pairing of the vertical vector with this quartet is
+\begin{equation}\label{eq:row-quartet}
+ e^{x/2}\langle\xi_i k,e_j\zeta_{i,a}\rangle
+     =e^{x/2}\langle\gamma(k),e_j\rangle .
+\end{equation}
+Indeed $\xi_i k=\gamma(k)\zeta_{i,a}$ on that part. No joint
+orthogonality of distinct quartets is assumed.
+
+\begin{lemma}\label{lem:row-crossing}
+On each $\Omega_a$ the projected packet and cost comparisons of
+\cite[Proposition 8.2]{Chandler} hold with mass $m=t\ell/D$ for a
+box of physical thickness $t$ and logarithmic length $\ell$. The
+vertical positions are common to all the rows for one axis.
+Let $w\mid q$ be an unramified degree-one place of $B$ at a good
+rational prime and let $\sigma_w\in H$ be arithmetic Frobenius in $P/B$.
+On the summand at $w$, the downward crossing sends high row $a$ to
+low row $\sigma_w a$, with both horizontal lists available as spectators.
+\end{lemma}
+
+\begin{proof}
+Here and below use the common diagram construction, including local
+reductions, of \cite[Proposition 8.1 and \S8.1]{Chandler}.
+Its inputs at this step are the simultaneous diagonal condition,
+the pairings on compact sets of translations and the unit circle
+in the connected section. In particular a real multiple of a
+pretranslated basic vector $v g$ is represented by a sum of
+$n'$ copies each of $v c_\theta g$ and $v c_{-\theta}g$, with
+$2n'\cos\theta$ the required coefficient and $c_\theta$ the
+connected lift. This takes place before applying the common right
+translation. Left units and the change to the curve $E$ use
+\cite[Lemmas 12.17--12.18, pp.~785--791]{OAIBSD}.
+Take the products for the entire finite list, retaining separate
+copies through both placements, then project to rows. The proof
+of \cite[\S8.1]{Chandler} works on the full label space up to
+this projection. Common translation acts on the full space, and its
+pullback of a mask at a crossing is again a mask. The change in
+frequency multiplies the slope by $e^x$. These are the translation
+and refinement properties used in that proof. With dependent marks,
+the ordinary section comparison \cite[Proposition 9.14]{OAIRH}
+inverts the positive marker block only and evaluates the resulting
+Schur complement on the actual Gram matrix.
+
+For clarity, the following are the inputs to the proof of
+\cite[Proposition 8.2, pp.~78--81]{Chandler} after projection.
+The part $\Omega_a$ is a union of whole finite labels. On a
+profile supported there the maximal-rank rule gives, after dividing
+out the marker multiplier, rank $m$ and evaluation rank $\min(s,m)$
+at width $s\geq0$. The primal preimage used in that proof is the
+whole space on the complementary mask, so both masks preserve it.
+The comparison from the whole-box width to $m$ and the unshifted
+grid estimates apply with normalization by the rank on $\Omega_a$.
+In particular, the put at $m$ vanishes. For calibration, first sum
+over the finite labels of $J$ at fixed angular coordinate. The
+unrefined field calculation of \cite[(2.4), p.~20, and p.~80]{Chandler} gives the
+mixed derivative there. Each refinement has the same two diagonal
+densities, relative to its own mass. In the notation of that
+calculation they are $\nu D_0,D_0$, where $\nu=e^x$. The mixed
+density thus has norm at most $\sqrt{\nu}D_0$ by positivity.
+Its average pairs with the unit $\gamma(k)$ to give exactly this
+upper bound by \eqref{eq:row-quartet} and the unrefined calibration.
+Here the ordinary mixed derivative concerns only the marker
+variables and is independent of the appended horizontal list, so one
+can sum before selecting a quartet. The average of the nonnegative
+deficits is zero. Hence every
+positive-mass refinement has the required mixed density
+$\sqrt{\nu}\gamma(k)D_0$ almost everywhere. This also works for
+circle-valued $\gamma$. The rectangle ranks, change of centers and
+joined cost bounds now follow from the same pencil and width
+comparisons there, with the same physical widths
+\cite[Theorem 13.6(2)--(5), pp.~797--798]{OAIBSD}.
+A finite union of the exceptional null sets suffices.
+
+For the crossing choose a finer coefficient place $v$ over $w$.
+Its arithmetic $q$-Frobenius $f_v$ fixes $B$ pointwise and
+restricts to $\sigma_w$ on $P$, since $w$ has degree one and $H$ is
+abelian. On the arithmetic labels the step of length $-\log q$
+is $g\mapsto f_vg$ by \cite[(2.1)]{Chandler}. Let $u_l$ be the
+inverse of the low arithmetic row label, so $u_l=(\sigma_w a)^{-1}$.
+On this summand the low phase projector for $u_l$ pulled back through the crossing
+is the high one for $u_l \sigma_w$. On point labels the identity is
+\[
+  (f_vg)^{-1}X=g^{-1}Y \quad\Longleftrightarrow\quad X=f_vY .
+\]
+The change of row leaves the evaluation place fixed. In particular
+the central projection at $w$ commutes with the step. The vertical
+maps of \cite[\S8.3]{Chandler} use the same pencil matrices and
+centers before projection. They commute with the two masks and
+intertwine the full crossing at every finite stage. Restrict that
+square to the indicated projectors, tensor with \emph{both}
+horizontal lists and make both horizontal changes on each side
+before imposing the separate conditions. Only the vertical packet
+is transported. Its origin is fixed by relabeling. This proves the
+claimed square also in the limit, since projection contracts the
+absolute rank and length errors and the parts have fixed positive
+relative mass.
+\end{proof}
+
+\subsection{The common return and the local comparison}
+
+Use dual bundles $L_b(c)$ of width $b$ with center $c\zeta_{i,a}$,
+one for each indicated mark. At internal scale $k=l^2$ the form
+is $b(Z-c\zeta_{i,a})^2$ with $Z=[l]z$. Write $J_X(t)$ for the
+dual jet packet of depth $tk$ at the ordinary point $X$ in $z$,
+as in \cite[Definition 15.3]{OAIBSD}. All generic cuts use their
+saturated representatives. The relative gap from $U$ to $V$ is
+$|U/(U\cap V)|/|U|$, measured by rank generically and length
+on a local interval. In the ordinary section tests keep the cross
+and auxiliary blocks fixed across each diagram and use multiplier
+budgets trivial at the specified place, as in
+\cite[Proposition 9.14]{OAIRH}. We use the primitive local
+normalizations of \cite[\S8.1]{Chandler}, with the same scalars
+on the entries of a pencil. Call a cut in $L_b(c)$ admissible at prime
+$p$ and rate $\lambda$ if its rank fraction is at least $10^{-41}$,
+its slope is at least $-\beta\lambda b$, $\beta=10^{-40}$, and
+its relative gap to $J_O(10^{-8}b)$ through duration
+$10^{-13}\lambda b$ at $p$ is at most $10^{-27}$.
+
+\begin{proposition}\label{prop:placewise-return}
+For each rational $0<\delta<1$ there is a fixed positive rational
+width $W$ and a sequence of good primes $p$ split completely in
+the fixed auxiliary normal field, with rates $\lambda\to\infty$
+and integers $|c|\geq\lambda$ common to the whole list. For each
+mark there is a cut of positive rank in $L_W(c)$ of slope at least
+$-o(\lambda W)$ with relative gap $o(1)$ to $J_O(\delta W)$
+through duration $\lambda W$ at $p$.
+
+Fix one sufficiently late return and an integer $N>0$. There are
+$0<\rho<10^{-4}$ and $q_0$ such that at every good rational prime
+$q>q_0$, separately on every degree-one summand $w$ of $B$ over $q$,
+the following holds. Take the saturated subbundles representing
+any admissible cuts at widths $N,qN$
+on the same axis $i$, in low row $\sigma_w a$ and high row $a$.
+Through duration $\rho\log q$ their product has relative gap at
+most $0.02$ to the kernel of shortening by
+\begin{equation}\label{eq:place-bracket}
+      (U_0 V_1^q-U_1 V_0^q)^{0.03Nk},
+\end{equation}
+where $U,V$ are copies of the same coordinate pencil, in that order,
+for either of the two pencils.
+\end{proposition}
+
+\begin{proof}
+We give the modifications to \cite[Proposition 9.1, pp.~82--91]{Chandler}.
+The two inputs involving the second prime are the total duration
+available for each specified pair of rows and the unaveraged length
+for one specified place.
+
+\paragraph{Summing the durations.}
+On a local interval of duration $s$ at $q$ the length of a reduced
+bundle of rank $d_0$ on its $w$-summand is
+$s d_0 [B_w:\Q_q]/n$ by \cite[Corollary 5.55, (5.21)]{OAIRH}.
+Refinement adds these weights. When using a generic intersection,
+specialize the intersection itself before using this formula.
+For $f\in H$ let $d_q(f)$ count degree-one places of $B$ over
+$q$ with $\sigma_w=f$. Chebotarev for $P/B$ gives
+\[
+ \sum_{q\le X}d_q(f)\sim \frac{\operatorname{Li}(X)}{h}.
+\]
+Indeed primes of higher absolute residue degree contribute
+$O_B(\sqrt X)$ to the prime-ideal count. With high and low frequency
+bands $[v_i,v_i^+]$, $v_i^+=v_i e^{\ell_i}$, and thicknesses $t_i$,
+$i=2,1$ respectively, take $\ell_1>\ell_2$, $t_1>t_2$. The available
+duration divided by $v_2$ in \cite[(9.2)]{Chandler} for this pair
+of rows is, as $v_2/v_1\to\infty$,
+\begin{equation}\label{eq:place-density}
+ (t_1-t_2)\!
+ \sum_{v_2^+/v_1^+\le q\le v_2/v_1}
+ \frac{d_q(f)\log q}{n q}
+ \ \longrightarrow\
+ \frac{(t_1-t_2)(\ell_1-\ell_2)}{D}
+\end{equation}
+by partial summation. The central summands at the same $q$ are
+disjoint. The saturation loss for a fixed summation map is charged
+before projecting, so its summable tail still bounds the total loss
+\cite[Lemma 5.24]{OAIRH}. The finite torsion grid sectors are entire
+orbits under module automorphisms, hence invariant under relabeling.
+
+\paragraph{One receiving cut.}
+In \cite[\S9.1, pp.~83--85]{Chandler} the lower rank estimate for
+a neutral family receiving initial kernels uses crossing duration
+only for the extra slot in the enlarged prefix test. For a low slot
+of mass $m=t_1\ell_1/D$, \eqref{eq:place-density} supplies
+$v_2(m-o(1))d_j$ on a saturated grade of rank $d_j$ as the high
+log length and thickness shrink, with the frequency limit first.
+This restores the extra slot term in the integrated substring
+inequality. Both radix deletions are on whole intervals and the
+prefix maps and the neutral tape are unchanged. Consequently the
+lower rank bound for a stable fraction $\sigma$ at width $s$ is
+$s\sigma$, including when only one high row is tested.
+
+For the upper bound use one low slot in row $1$ for all high rows,
+choosing $f=a^{-1}$ for high row $a$. At width $w_0$ take
+$t_1=D(1+\epsilon)w_0/\ell_1$ as on p.~84 of that proof. By
+Lemma~\ref{lem:row-crossing} every high origin uses this same low
+origin. For each high slot the ratio of the available duration to
+$w_0 v_2^+$ tends to
+\[
+ (1+\epsilon)e^{-\ell_2}
+ (1-t_2/t_1)(1-\ell_2/\ell_1)>1+\epsilon/2
+\]
+for small $\epsilon>0$, sufficiently short high bands and then
+large $w_0$. Thus the same low image works for each member of any
+fixed finite test list. In the isogeny estimate of p.~84 the
+missed rank $j$ satisfies
+$\epsilon w_0v_2^+j/2\le C_{\rm high}+\operatorname{cost}(I)+o(1)$
+for low image $I$, whose cost tends to zero as the low frequency
+decreases at fixed $w_0$. The supported prefix has rank at most
+$(1+\epsilon)s\sigma$. The neutral limit and intersection argument
+there gives rank at most $s\sigma$ for the joint least receiver.
+The individual receivers lie in it and have the same rank.
+This gives the common comparison flag and \cite[(9.3)]{Chandler}
+for every row on the axis.
+
+\paragraph{First prime.}
+Use the separating cut and the simultaneous packing of
+\cite[\S\S9.2--9.4]{Chandler}, with $b_*=\ell/D$ in its (9.4).
+Here the first prime splits completely, so the estimates use whole
+intervals. The separating cut uses one period basis per complex pair
+on a totally imaginary coefficient extension, with the conjugate
+construction on its partner. The mean uses the local weights and
+the termination argument sums squared norms over the finite set of
+places. Neither uses a restriction on the signature of $B$.
+The remaining inputs are the projected join bounds above,
+the common flag and a fixed finite list of marks. In particular,
+in the notation of \cite[\S\S9.2--9.3]{Chandler}, take the binary
+cube of dimension $d=P_*^{100}$. For $s_0$ marks the
+number of tuples of covering balls is at most
+$\lceil\exp(P_*^{80})\rceil^{s_0}<2^{P_*^{100}}$
+for large auxiliary parameter $P_*$. A single binary difference
+thus works for every mark, even when marks are repeated.
+The detection argument on the fixed curve over $B$ then gives
+the stated common integer and the returns.
+
+\paragraph{Second prime.}
+Use \cite[\S9.5]{Chandler} on the specified summand, with its widths
+$b=N,qN$ and thicknesses $t,0.9999t$. Normalize lengths by the duration
+and by $1/n$ there. The rectangle exhaustion, packet projections and
+the auxiliary cone estimate (9.5) of that paper use only the ranks
+of specialized bundles in these units. In particular the local
+replacement of a vertical jet has the same error there. For the
+second grid test, refine $w$ to the places $v$ of a normal field
+containing the grid. The low label $X$ and high label $Y$ satisfy
+$X=f_vY$. Since the pencil is defined over $B$ and the residue
+field at $w$ is $\mathbb F_q$, its value at $X$ is the $q$-th power
+of that at $Y$ on reduction. In a unit chart the difference between
+the low value and the $q$-th power of the high value belongs to the
+sum of the low point ideal, the $q$-th power of the high point ideal
+and $(q)$. This is exactly the ideal inclusion for the high determinant
+on p.~90 of \cite{Chandler}. It is checked before further extension
+at unramified levels. Both horizontal inputs are spectators for
+the crossing, so the powered determinant estimate applies with the
+two different marks. Sum over the finer places inside $w$.
+
+In the relative comparison of \cite[\S9.6]{Chandler} the only
+unnormalized error at the second prime is the excess kernel length
+of the low arrow modulo the common receiver. With $D_1=10^{-13}\lambda$
+and low slot $Y_N$ it is bounded by $2D_1 N|Y_N|$ on the whole
+interval, hence by that amount on each part. Dividing by
+$\rho\log q\,|Y_N|/n$ gives a loss at most
+$2nD_1N/(\rho\log q)<10^{-6}$ eventually. The arrow is fixed
+before $q$, independently of the admissible cuts. Thus the two
+fractions inside the common ambient subbundle are at least
+$0.000999$ and $0.000997$ in the units of that proof, while the
+subbundle has fraction at most $0.001001$. Their overlap is at
+least $0.000995$. After the determinant test and cancellation of
+the common factor this gives a kernel fraction at least
+$(0.000995-10^{-88})/0.001001>0.98$.
+All choices are uniform over the finite list of rows and both
+pencils. This proves the proposition.
+\end{proof}
+
+\subsection{Points, fields of definition and the row action}
+
+\begin{proposition}\label{prop:lower-descent}
+In the field case $\rk E(B)\ge r$. In the character case the
+multiplicity of $\chi$ in $E(P)\otimes_\Z\C$ is at least $r_\chi$.
+\end{proposition}
+
+\begin{proof}
+Let $s_0$ be the number of marks. Take $s_0>0$, use
+$\delta=10^{-300}$ in Proposition~\ref{prop:placewise-return}
+and fix a sufficiently late common return. Put $\mu_{i,a}=c\zeta_{i,a}$.
+
+\paragraph{Geometric support.}
+We use the proof of \cite[Lemma 10.1, pp.~91--94]{Chandler}
+separately on each mark. Here are the inputs, including the parts
+of the second-prime interval that it needs.
+The modified slope argument in its \S10.1 uses only the first return,
+the ordinary point and difference pencils and the diagram comparison
+on the same mark. It gives admissible cuts $T_b$ at every sufficiently
+large integer width $b$ and nonzero auxiliary cuts at unbounded
+widths aligned with each fixed $T_b$ at depth
+$e_b=\lfloor 10^{-5}b\rfloor$ eventually. Alignment means annihilation
+of the product under diagonal shortening at that depth. These
+constructions precede the choice of the second prime.
+
+Fix large $N$ and then $\rho$ as in the proposition. On a degree-one
+part $w$ with $\sigma_w=1$ use the same row twice. The calculation of
+\cite[\S10.2]{Chandler} uses the two alignments at $N,qN$ and
+\eqref{eq:place-bracket}, with the auxiliary width taken sufficiently
+large \emph{after} $q$. It gives kernel fraction at least $0.98$
+through $\rho\log q$ on the auxiliary cut for shortening by
+\[
+       (U_0U_1^q-U_1U_0^q)^{0.05Nk}.
+\]
+Indeed the bracket, the two diagonal ideals and the uniformizer
+allow a surviving exponent less than
+$0.03Nk+e_Nk+e_{qN}k/q+\lceil\rho k\rceil<0.05Nk$.
+The same holds for the surviving saturated images under the fixed
+shortenings of total width at most half the auxiliary width, by
+the same powered-ideal argument. All these tests are on full
+diagrams before passing to cuts.
+
+For geometric support alone take $q$ split completely in the fixed
+normal closure of $P$. Every part is then of the preceding kind,
+and summing the lengths gives the whole-interval estimate. The
+binary-form argument of \cite[\S10.3]{Chandler} requires only that
+the sum of $(\log q)/q$ over these primes diverge, which follows
+from Chebotarev. In detail, its bound for injectivity through the
+first half of the auxiliary width would imply
+\[
+  2(\lambda+\|\mu_{i,a}\|^2)+C_E
+       \ \ge\ \frac{2.92}{\lceil 4N/\rho\rceil^2}
+                    \sum_{q\in\mathcal S}\frac{\log q}{q}
+\]
+for an arbitrary fixed finite list $\mathcal S$ of sufficiently
+large such primes, on sending the auxiliary width to infinity.
+Choose a list violating it. The first kernel and the aligned point
+test there give a single geometric point $X_{i,a}$ with
+$T_b\subset J_{X_{i,a}}(2e_b)$ at every large $b$ and with the
+auxiliary cuts eventually in $J_{X_{i,a}}(4e_N)$.
+In particular the points are fixed before testing further primes.
+
+\paragraph{Descent.}
+For one finite coordinate $\alpha$ of this point put
+$e=[P(\alpha):P]$. Exclude ramification, denominators, the index
+of a power basis after clearing denominators and the fixed bad
+models and pencils. The origin already has the required field
+of definition. Now take \emph{all} large degree-one $w$ of $B$
+splitting in $P/B$. At each place $w'$ of $P$ above $w$ the
+conditional weight inside $w$ is $1/h$. Each place $v'$ of
+$P(\alpha)$ above $w'$ has further weight $f(v'/w')/e$.
+If this last residue degree exceeds one, $\alpha^q-\alpha$ is
+nonzero in the residue field since $\alpha$ generates that field
+over $\mathbb F_q$. Thus the displayed prime-field multiplier is
+a unit on the point jets at $v'$. The residual width exceeds the
+fixed packet depth, so restriction is onto there and the dual
+kernel vanishes on that summand, as in
+\cite[Lemma 10.2]{Chandler}. Use the auxiliary width large
+after $q$ as above. Each summand of the cut has the specified
+weight by the local length formula. Hence at least $0.98he$
+absolute degree-one places of $P(\alpha)$ lie over each such $w$.
+This argument uses the fraction on $w$ as a whole and requires no
+separate lower bound on each $w'$.
+
+Every absolute degree-one place of $P$ away from the exceptions
+lies over such a $w$, since $P/B$ is Galois. Conversely each such
+$w$ gives $h$ degree-one places. Writing $\pi_1(L;x)$ for the
+count of degree-one places of $L$ of norm at most $x$, we obtain
+\[
+  0.98e\,\pi_1(P;x)\leq\pi_1(P(\alpha);x)+O(1).
+\]
+Both counts are asymptotic to $\operatorname{Li}(x)$, so $e=1$.
+Applying this to both coordinates gives $X_{i,a}\in E(P)$.
+Restricting this count to rational primes split completely in
+the normal closure would lose the comparison of leading constants.
+
+\paragraph{Equivariance.}
+For $a\in H$ choose arbitrarily large degree-one $w$ of $B$ with
+$\sigma_w=a^{-1}$. Use low row $1$ and high row $a$. Suppose
+$X_{i,1}\ne a^{-1}X_{i,a}$. One of the two pencils separates
+these points, including when one is the origin. At every refinement
+of $w$ the high value raised to the $q$-th power reduces to the value
+at $a^{-1}X_{i,a}$. Thus outside finitely many rational primes the
+bracket in \eqref{eq:place-bracket} is a unit on the product of the
+two point jets on the entire $w$-summand. This uses $f_v|_P=\sigma_w$
+at these refinements, without a choice of Frobenius on $P$ over
+$\Q$. The packet comparison of \cite[\S10.1 and Lemma 10.4]{Chandler}
+applies uniformly in the widths. After the shortening the two
+widths remain at least $0.91N,0.91qN$, exceeding the two depths
+$2e_N,2e_{qN}$. Restriction to the jets is onto, so the shortening
+is injective on the reduced product of the two admissible cuts,
+contradicting Proposition~\ref{prop:placewise-return}. We have
+proved $X_{i,a}=aX_{i,1}$.
+
+\paragraph{Relations.}
+The integral relation estimate of \cite[Lemma 10.3]{Chandler}
+uses the common families, simultaneous support, integral addition
+on one curve and the Gram formula, all available here. In that
+estimate the pole and coefficient bounds are maxima over the
+finitely many conjugates of the fixed curve and pencils. No further
+prime distribution enters. Thus every integral relation $v$ modulo
+torsion satisfies
+\[
+ c^2\Big\|\sum_{i,a} v_{i,a}\zeta_{i,a}\Big\|^2
+        \le 10s_0\beta\lambda\sum_{i,a}v_{i,a}^2 .
+\]
+It holds on the entire real kernel of the point map since the
+kernel is defined over $\Q$. In the field case the Gram matrix
+is the identity and $c^2\ge\lambda^2$ gives independence for
+a sufficiently late return. In the character case the map from
+$\Q[H]^{r_\chi}$ is equivariant. On each real regular block the
+Gram operator is $(h/2)(e_\chi+e_{\bar\chi})$, where the two
+idempotents are the usual complex character projections. This
+follows from the entries $\Re\chi(a^{-1}b)$. Choose the return
+with $c^2h/2>10s_0\beta\lambda$. Then the map is injective on the
+sum of the real character planes. Complexifying gives at least
+$r_\chi$ copies of each member of the pair, as asserted.
+\end{proof}
+
+\section{Passage to all representations}\label{sec:final}
+
+\begin{proof}[Proof of Theorems~\ref{thm:cm} and~\ref{thm:eq}]
+For a CM curve over a CM field the upper bound
+of Proposition~\ref{prop:analyticupper} and the field lower bound
+of Proposition~\ref{prop:lower-descent} agree. In particular the
+case of order zero uses only the upper bound.
+
+Now assume that $E$ has no complex multiplication. For any cyclic
+$H\le G$ put $B=P^H$ and
+$m_\chi=\dim_\C\operatorname{Hom}_H(\chi,V_P)$.
+For $\chi^2=1$ the twist over $B$ identifies $m_\chi$ with
+$\rk E^\chi(B)$, and its order with $r_\chi$.
+Use the field arguments on this twist, including the trivial one.
+For $\chi^2\ne1$ apply Proposition~\ref{prop:lower-descent}.
+Thus $m_\chi\ge r_\chi$ in every case. By
+Proposition~\ref{prop:analyticupper} and \eqref{eq:fullproduct},
+\[
+       \sum_{\chi\in\widehat H}m_\chi
+       =\rk E(P)\le\ord_{s=1}L(E/P,s)
+       =\sum_{\chi\in\widehat H} r_\chi .
+\]
+Hence $m_\chi=r_\chi$ for each character.
+
+On the irreducible characters of $G$ take the difference between
+analytic order and multiplicity and extend linearly to complex
+class functions. This is well-defined since the completed
+theorem of \cite{GoelGRH} applies individually and orders add
+under direct sum. By induction of local factors as in
+Lemma~\ref{lem:primitive} and Frobenius reciprocity the difference
+vanishes on $\Ind_H^G\chi$ for every cyclic $H$ and $\chi$.
+These characters span. Indeed a class function orthogonal to
+all of them restricts to zero on every cyclic subgroup, and each
+element belongs to one. This proves the equality over $F$. The
+linear argument uses no fractional powers of $L$-functions.
+
+Finally for $Y=P^A$ apply the equality to $\Ind_A^G\rho$.
+The local induction calculation again identifies the finite
+$L$-functions and supplies continuation over $Y$. Reciprocity
+gives the multiplicity over $A$. Taking $P=F$ also completes
+Theorem~\ref{thm:cm}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{Chandler}
+J.~Chandler, \emph{The Birch and Swinnerton-Dyer rank conjecture
+for CM and modular elliptic curves over totally real and imaginary
+quadratic fields}, version 1.0.0, December 20, 2026,
+\url{https://doi.org/10.5281/zenodo.25464126}
+
+\bibitem{ChandlerGL}
+J.~Chandler, \emph{The Birch and Swinnerton-Dyer rank conjecture for
+abelian varieties of $\mathrm{GL}_2$-type over the rationals},
+\url{https://doi.org/10.5281/zenodo.25477760}
+
+\bibitem{DD}
+T.~Dokchitser and V.~Dokchitser, \emph{Regulator constants and the
+parity conjecture}, Invent. Math. \textbf{178} (2009), 23--71,
+\url{https://arxiv.org/abs/0709.2852}
+
+\bibitem{GoelGRH}
+D.~Goel, \emph{Grand Riemann Hypothesis proven for elliptic curves
+over totally real and CM fields}, version 6, December 2026,
+\url{https://doi.org/10.5281/zenodo.25486802}
+
+\bibitem{GoelRank}
+D.~Goel, \emph{The Birch and Swinnerton-Dyer rank conjecture proven
+over every totally real field}, version 2, December 21, 2026,
+\url{https://doi.org/10.5281/zenodo.25490669}
+
+\bibitem{OAISha}
+OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian
+varieties over number fields}, December 19, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}
+
+\bibitem{OAIBSD}
+OpenAI, \emph{On the Birch and Swinnerton-Dyer conjecture for
+elliptic curves over $\Q$}, December 19, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}
+
+\bibitem{OAIRH}
+OpenAI, \emph{The Riemann hypothesis for elliptic curves over
+$\Q$ and their symmetric powers}, December 19, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}
+\end{thebibliography}
+\end{document}
