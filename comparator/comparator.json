@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BSDRankCM",
+  "definition_names": [],
+  "theorem_names": [
+    "BSDRankCM.theorem_1_1_bsd_rank_cm_field",
+    "BSDRankCM.theorem_1_2_equivariant_rank",
+    "BSDRankCM.theorem_1_2_intermediate_field",
+    "BSDRankCM.analytic_continuation_order_unique",
+    "BSDRankCM.point_coord_degree_one_descent",
+    "BSDRankCM.concrete_point_descent_from_two_coord_counts",
+    "BSDRankCM.split_place_fiber_count",
+    "BSDRankCM.abstract_cm_bsd_rank_eq",
+    "BSDRankCM.abstract_equivariant_rank_eq",
+    "BSDRankCM.abstract_equivariant_intermediate_eq",
+    "BSDRankCM.lemma_2_1_primitive_completions",
+    "BSDRankCM.lemma_2_2_second_moment_excludes_normalizer",
+    "BSDRankCM.prop_2_3_signed_rectangles",
+    "BSDRankCM.outer_embedding_return_avg",
+    "BSDRankCM.prop_2_4_analytic_upper_bound",
+    "BSDRankCM.scaled_ext_and_fourier_energy",
+    "BSDRankCM.quat_mat2_and_char_block_iso",
+    "BSDRankCM.compressed_trace_proj_fixes_subspace",
+    "BSDRankCM.prop_3_1_field_directions",
+    "BSDRankCM.prop_3_1_char_directions",
+    "BSDRankCM.lemma_4_1_row_crossing",
+    "BSDRankCM.prop_4_2_placewise_return_bounds",
+    "BSDRankCM.prop_4_3_descent_degree_one",
+    "BSDRankCM.prop_4_3_frobenius_equivariance",
+    "BSDRankCM.prop_4_3_lower_bounds",
+    "BSDRankCM.frobenius_reciprocity_finrank",
+    "BSDRankCM.cyclic_induced_spans_class_functions",
+    "BSDRankCM.cyclic_squeeze_eq",
+    "BSDRankCM.c5_reflection_and_total_insufficient",
+    "BSDRankCM.systems_nonvacuous"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

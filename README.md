@@ -22,6 +22,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 formalization (`lean/`), Comparator challenge (`comparator/`), and repository documentation: Copyright (C) Dave Goel 2026–now, licensed under the Apache License, Version 2.0 (`LICENSE-APACHE`). See `LICENSE` for full repository licensing terms.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

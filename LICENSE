@@ -1,0 +1,18 @@
+Dual-Scope Repository License
+
+1. Manuscript (`bsd_rank_cm_equivariant_v1.pdf` and
+   `bsd_rank_cm_equivariant_v1.tex` and
+   `paper/bsd_rank_cm_equivariant_v2.pdf` and
+   `paper/bsd_rank_cm_equivariant_v2.tex` and
+   `paper/fig1_bsd_cm_equivariant.pdf`):
+   Copyright (C) Dave Goel 2026–now. All rights reserved.
+   The manuscript PDF and LaTeX source are provided for reading, review, and
+   verification; all other rights are reserved.
+
+2. Lean 4 formalization, Comparator challenge, and repository documentation
+   (`lean/`, `comparator/`, and root documentation):
+   Copyright (C) Dave Goel 2026–now.
+   Licensed under the Apache License, Version 2.0 (the "License"); you may not
+   use these files except in compliance with the License. You may obtain a copy
+   of the License in `LICENSE-APACHE` or at
+   http://www.apache.org/licenses/LICENSE-2.0
