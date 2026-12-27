@@ -1,20 +1,25 @@
 # The Birch and Swinnerton-Dyer Rank Conjecture Proven Over CM Fields and for Nonabelian Artin Twists
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-24)  
+**Version:** `v3` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/IMNSY.VSTZD  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25607795  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25679265  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25494519
 
 ## Abstract
 
 We prove the Birch and Swinnerton-Dyer rank equality for every elliptic curve over every CM number field, with no restriction on the j-invariant or on descent to a totally real subfield. For any elliptic curve E without complex multiplication over a totally real or CM field F, and any finite Galois extension P/F that is abelian over a Galois totally real or CM intermediate field, we also prove the Birch–Swinnerton-Dyer–Deligne–Gross conjecture for every complex representation ρ of Gal(P/F): the intertwining dimension dim_C Hom_{Gal(P/F)}(ρ, E(P) ⊗_Z C) equals ord_{s=1} L(E/F, ρ, s). This includes arbitrary nonsolvable totally real and CM Galois extensions and removes every rationality condition on the character of ρ. We combine Frobenius permutations of conjugate embeddings with character projectors inside an arithmetic intersection framework, prove rationality of the constructed points using all degree-one places, and lift from cyclic subgroups by linear induction. The leading coefficient formula remains open.
 
+## Lean 4 Verification
+
+Lean source link (when available): https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/main/lean
+
 ## Contents
 
-- `paper/bsd_rank_cm_equivariant_v2.pdf`: the paper (v2, 22 pages).
-- `paper/bsd_rank_cm_equivariant_v2.tex`: its LaTeX source.
+- `paper/bsd_rank_cm_equivariant_v3.pdf`: the paper (v3, 22 pages).
+- `paper/bsd_rank_cm_equivariant_v3.tex`: its LaTeX source.
 - `paper/fig1_bsd_cm_equivariant.pdf`: the figures.
+- `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
@@ -22,7 +27,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 formalization (`lean/`), Comparator challenge (`comparator/`), and repository documentation: Copyright (C) Dave Goel 2026–now, licensed under the Apache License, Version 2.0 (`LICENSE-APACHE`). See `LICENSE` for full repository licensing terms.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

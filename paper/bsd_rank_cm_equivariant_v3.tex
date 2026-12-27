@@ -1,15 +1,17 @@
 \documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,enumitem,microtype,xurl}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,array,booktabs,enumitem,graphicx,microtype,needspace}
+\usepackage[hyphens]{url}
 \usepackage[margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
+\raggedbottom
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
 \hypersetup{
-  pdftitle={The Birch and Swinnerton-Dyer Rank Conjecture Over CM Fields and the Equivariant Rank Formula for Nonabelian Extensions},
+  pdftitle={The Birch and Swinnerton-Dyer Rank Conjecture Proven Over CM Fields and for Nonabelian Artin Twists},
   pdfauthor={Dave Goel}
 }
 
@@ -17,6 +19,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -33,7 +38,7 @@
 \DeclareMathOperator{\tr}{Tr}
 \setlength{\emergencystretch}{2em}
 
-\title[BSD Rank Over CM Fields and Equivariant Rank Formula]{The Birch and Swinnerton-Dyer Rank Conjecture Over CM Fields and the Equivariant Rank Formula for Nonabelian Extensions}
+\title[BSD Rank Over CM Fields and Nonabelian Artin Twists]{The Birch and Swinnerton-Dyer Rank Conjecture Proven Over CM Fields and for Nonabelian Artin Twists}
 \author{Dave Goel}
 \subjclass[2020]{Primary 11G40; Secondary 11G05, 11F80, 11R42}
 \keywords{Birch and Swinnerton-Dyer conjecture, elliptic curves, CM fields, Artin twists, equivariant rank formula}
@@ -45,56 +50,39 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25494520}{December 21, 2026, 15:05 UTC}\footnotemark[1]
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25494520}{December 21, 2026, 15:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/IMNSY.VSTZD}{mathpreprints.org/IMNSY.VSTZD}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove the Birch and Swinnerton-Dyer rank equality for every
-elliptic curve over every CM number field, without a descent
-hypothesis. For an elliptic curve without complex multiplication
-over a totally real or CM field $F$ we also prove the
-Birch--Swinnerton-Dyer--Deligne--Gross conjecture for every complex
-representation of $\Gal(P/F)$, whenever $P/F$ is finite Galois and
-$P$ is abelian over a totally real or CM intermediate field Galois
-over $F$. This includes arbitrary nonsolvable totally real and CM
-Galois extensions. The multiplicity of each irreducible representation
-in the Mordell--Weil group equals the central order of the corresponding
-Artin twist, with no rationality restriction on its character.
-We extend Chandler's arithmetic intersection argument by placing
-character projectors on stabilizers of embeddings, proving descent
-at individual degree-one places and then applying induction.
-The analytic inputs are completed $L$-function theorems from potential
-automorphy. The leading coefficient formula remains open.\footnotemark[2]
+We prove the Birch and Swinnerton-Dyer rank equality for every elliptic curve over every CM number field, with no restriction on the $j$-invariant or on descent to a totally real subfield. For any elliptic curve $E$ without complex multiplication over a totally real or CM field $F$, and any finite Galois extension $P/F$ that is abelian over a Galois totally real or CM intermediate field, we also prove the Birch--Swinnerton-Dyer--Deligne--Gross conjecture for every complex representation $\rho$ of $\Gal(P/F)$: the intertwining dimension $\dim_\C\operatorname{Hom}_{\Gal(P/F)}(\rho,E(P)\otimes_\Z\C)$ equals $\ord_{s=1}L(E/F,\rho,s)$. This includes arbitrary nonsolvable totally real and CM Galois extensions and removes every rationality condition on the character of $\rho$. We combine Frobenius permutations of conjugate embeddings with character projectors inside an arithmetic intersection framework, prove rationality of the constructed points using all degree-one places, and lift from cyclic subgroups by linear induction. The leading coefficient formula remains open.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/IMNSY.VSTZD}{mathpreprints.org/IMNSY.VSTZD} and \href{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-21, 15:03 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/v1}).
-\item \textbf{2026-12-21, 15:05 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25494520}{doi:10.5281/zenodo.25494520} (latest version at \href{https://doi.org/10.5281/zenodo.25494519}{doi:10.5281/zenodo.25494519}).
+\item \textbf{2026-12-21, 15:07 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25494520}{doi:10.5281/zenodo.25494520} (latest \href{https://doi.org/10.5281/zenodo.25494519}{25494519}) $\cdot$ \href{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 17:12 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25607795}{doi:10.5281/zenodo.25607795} $\cdot$ \href{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/v2}{GitHub v2}
+\item \textbf{2026-12-27, 08:25 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25679265}{doi:10.5281/zenodo.25679265} \textperiodcentered{} \href{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_bsd_rank_cm_equivariant/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \section{Introduction}
 
-For a curve defined over a field with several conjugate embeddings,
-a rational prime may permute the embeddings. When a power returns
-to the starting embedding, it also acts on the points defined over
-a further extension. We keep this second action in the same
-calculation as the permutation. We obtain two results.
-\begin{enumerate}[label=(\roman*)]
-\item We prove the rank equality over CM fields, including
-curves with nonreal $j$-invariant and curves with all their
-complex multiplications defined over the base.
-\item For curves without complex multiplication we separate
-the individual Artin multiplicities in the towers below, even
-when distinct conjugate pairs belong to the same rational
-character orbit.
-\end{enumerate}
-A CM field is a totally imaginary quadratic extension of a totally
-real number field. Complex multiplication of an elliptic curve
-refers to its geometric endomorphism ring. These conditions are
-independent.
+The Birch and Swinnerton-Dyer conjecture \cite{BSD}, one of the seven Millennium Prize Problems \cite{Wiles}, predicts that the Mordell--Weil rank of an elliptic curve equals the order of vanishing of its $L$-function at $s=1$. Tate \cite{Tate} extended this prediction to abelian varieties over every number field. When we pass to a finite Galois extension $P/F$, the Galois group $G=\Gal(P/F)$ acts on $E(P)$. The equivariant conjecture of Birch, Swinnerton-Dyer, Deligne, and Gross \cite{Deligne,DD,Rohrlich} predicts that each irreducible complex representation $\rho$ of $G$ occurs in $E(P)\otimes_{\Z}\C$ with multiplicity equal to $\ord_{s=1}L(E/F,\rho,s)$.
+
+Recent arithmetic-intersection proofs settled the rank equality over $\Q$, imaginary quadratic fields, and totally real fields \cite{Chandler,GoelRank,OAIBSD}. Over a CM field $F$ of degree at least four, however, an elliptic curve whose $j$-invariant does not lie in the totally real subfield $F^+$ cannot descend to $F^+$, and quartic or sextic twists at $j=0,1728$ also lay outside base change. For Artin twists over higher number fields, earlier equivariant formulas separated characters only when their induced real parts were rational, leaving open both nonreal character orbits and arbitrary nonsolvable Galois extensions.
+
+In this paper we settle both questions. When a rational prime permutes the conjugate embeddings of the base field, a power that returns to the starting embedding also acts on the points defined over a further extension. By keeping both actions inside one calculation, we prove the rank equality for every elliptic curve over every CM field and the full Birch--Swinnerton-Dyer--Deligne--Gross multiplicity formula across nonabelian Galois towers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_bsd_cm_equivariant.pdf}
+\caption{Scope of the Birch and Swinnerton-Dyer rank equality over CM fields (left column) and the equivariant Artin-twist multiplicity formula along cyclic subgroups $H \le G$ with fixed field $P^H$ (right column). In the top row~(a), earlier work established imaginary quadratic fields ($[F^+:\Q]=1$, \cite{Chandler,GoelRank}), CM-field curves with totally real $j$-invariant ($j\in F^+$) away from higher twists at $j=0,1728$ \cite{GoelRank}, abelian extensions of $\Q$ ($[P^H:\Q]=1$, \cite{Chandler}), and rational-real-part characters ($\cos\theta\in\Q$, orders $1,2,3,4,6$) over totally real towers \cite{GoelRank}. In the bottom row~(b), Theorem~\ref{thm:cm} covers all elliptic curves over every CM field (including nonreal $j$ and split or nonsplit CM), and for every non-CM curve $E/F$, Theorem~\ref{thm:eq} covers all character phases $\theta\in[0,\pi]$ over totally real and CM towers, lifting by cyclic induction to every complex representation of arbitrary nonabelian and nonsolvable Galois groups $G$.}
+\label{fig:scope}
+\end{figure}
+
+\medskip\noindent\textbf{Setup and main results.}
+A CM field is a totally imaginary quadratic extension of a totally real number field. Complex multiplication of an elliptic curve refers to its geometric endomorphism ring. These two conditions are independent.
 
 \begin{theorem}\label{thm:cm}
 If $F$ is a CM field and $E/F$ an elliptic curve, then
@@ -128,49 +116,71 @@ The same equality holds for $E/Y$ and any representation of
 $\Gal(P/Y)$ at every intermediate field $Y$ of $P/F$.
 \end{theorem}
 
-The second theorem gives the non-CM case of the first by taking
-$P=F$. It proves the rank assertion in \cite[Conjecture 1.1]{DD}
-in the stated range. Taking $R=P$ imposes no solvability
-condition on $G$ when $P$ itself is totally real or CM.
-For example, for a cyclic quotient of order five the four
-faithful characters have the same multiplicity by rationality
-of the point representation. Knowing just the rank over all
-subfields would give the sum of their four orders, and reflection
-would identify the two orders in each conjugate pair. We prove
-equality across the pairs as well.
+We recover the non-CM case of Theorem~\ref{thm:cm} from Theorem~\ref{thm:eq} by taking $P=F$. Theorem~\ref{thm:eq} also proves the rank assertion in \cite[Conjecture 1.1]{DD} in the stated range. When $P$ itself is totally real or CM, we may take $R=P$ and impose no solvability condition on $G$. Figure~\ref{fig:scope} illustrates how Theorems~\ref{thm:cm} and~\ref{thm:eq} extend earlier results to all nonreal $j$-invariants over CM fields and all character phases in totally real and CM towers.
 
-\paragraph{Inputs.}
-We use the arithmetic intersection construction in
-\cite{OAIRH,OAIBSD,OAISha} through Chandler's simultaneous
-version \cite{Chandler}. His Theorem A treats CM curves and
-modular elliptic curves over totally real or imaginary quadratic
-fields. His Theorem B separates abelian twists for a curve
-defined over $\Q$. His work \cite{ChandlerGL} concerns modular
-abelian varieties over $\Q$. The rank theorem of \cite{GoelRank}
-treats totally real fields and certain extensions and includes
-a twist assertion under rationality of the real part of an
-induced character. We use the completed analytic theorem
-\cite[Theorem 3.1]{GoelGRH}, including for induced twists.
-The scalar subtraction of \cite[p.~31]{Chandler} uses the
-Riemann hypothesis for the Riemann zeta function via
-\cite[Lemma 3.20, p.~121]{OAIRH} and the extended Riemann
-hypothesis theorem cited there, specialized to $\Q$.
-The argument depends on these recent preprints. In particular,
-we use the comparison and realization arguments in
-\cite[\S\S2--10]{Chandler}, not just the conclusions of its
-rank theorems. We give the changes to those arguments and the
-points at which their inputs are needed.
+Three concrete examples show what changes. First, we take the degree-four CM field $F=\Q(\sqrt{2},i)$ with totally real subfield $F^+=\Q(\sqrt{2})$, and consider the elliptic curve
+\[
+ E:\ y^2 = x^3 + (\sqrt{2}+i)x + 1
+\]
+over $F$. Its discriminant is $-16\bigl((27-4\sqrt{2})+20i\bigr)\neq 0$, and its $j$-invariant satisfies $\Q(j(E))=F$ with $\operatorname{Im} j(E)\neq 0$. Thus $E$ does not descend to $F^+$ or to any imaginary quadratic subfield, yet Theorem~\ref{thm:cm} gives $\rk E(F)=\ord_{s=1}L(E/F,s)$.
 
-\paragraph{Organization.}
-Section~\ref{sec:analytic} supplies the prime estimates and upper
-bounds. In \S\ref{sec:directions} a subgroup of index half the
-field degree replaces the whole two-embedding group in the
-split CM case. For nonreal characters we place a different
-coefficient algebra on the stabilizer of a single embedding.
-Both constructions retain translations by the ambient group.
-Section~\ref{sec:cross-descent} uses the resulting directions to
-obtain points with prescribed actions. Section~\ref{sec:final}
-passes from cyclic groups to general $G$.
+Second, we take a non-CM elliptic curve over a totally real or CM field $F\neq\Q$ (or inside a nonabelian extension of $\Q$) and a cyclic quotient of order five. The four faithful characters have the same multiplicity in $V_P$ because $V_P$ has a rational form. Knowing just the rank over all subfields tells us only the sum of their four analytic orders, while functional-equation reflection identifies the two orders in each conjugate pair. Here we prove equality across the two pairs as well.
+
+Third, we let $P/\Q$ be a totally real $A_5$-extension and take $R=P$. The alternating group $A_5$ is nonsolvable, and its two $3$-dimensional irreducible representations take the irrational values $(1\pm\sqrt{5})/2$ on elements of order five. For every non-CM elliptic curve $E/\Q$, we obtain that each $3$-dimensional multiplicity in $E(P)\otimes_\Z\C$ equals the central order of the corresponding Artin twist.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of prior rank and equivariant rank results for elliptic curves with Theorems~\ref{thm:cm} and~\ref{thm:eq}.}
+\label{tab:prior}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.42cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{4.72cm}l@{}}
+\toprule
+Result & Base field & Curve / twist scope & Rank range \\
+\midrule
+Coates--Wiles \cite{CoatesWiles} & $\Q$ or $K$ ($h_K=1$) & CM by $\mathcal{O}_K$ & $L(E,1)\!\neq\!0\Rightarrow\rk\!=\!0$ \\
+Gross--Zagier, Kolyvagin \mbox{\cite{GZ,Kolyvagin}} & $\Q$ & All $E/\Q$ & $\ord\le 1$ \\
+Zhang \cite{Zhang} & Totally real & Modular $E/F$ (odd $[F:\Q]$ or $\exists\,v\parallel N$) & $\ord\le 1$ \\
+OpenAI \cite{OAIBSD} & $\Q$ & All $E/\Q$; sign components & All ranks \\
+Chandler \cite[Thm.\ A]{Chandler} & Tot.\ real / imag.\ quad. & CM, or modular non-CM & All ranks \\
+Chandler \cite[Thm.\ B]{Chandler} & $\Q$ & All abelian twists of $E/\Q$ & All ranks \\
+Earlier work \cite{GoelRank} & Tot.\ real; imag.\ quad.; \mbox{CM ($j\!\in\!F^+\!\setminus\!\{0,1728\}$)} & All $E$; twists with $\Re\operatorname{Ind}\tau\in\Q$ & All ranks \\
+\textbf{This paper (Thm.~\ref{thm:cm})} & \textbf{Every CM field $F$} & \textbf{All $E/F$ (any $j$; CM \& non-CM)} & \textbf{All ranks} \\
+\textbf{This paper (Thm.~\ref{thm:eq})} & \textbf{Tot.\ real or CM $F$} & \textbf{Non-CM $E/F$; all $\rho$ of $P/R/F$} & \textbf{All ranks} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{Earlier work.}
+We compare the main milestones leading to Theorems~\ref{thm:cm} and~\ref{thm:eq} in Table~\ref{tab:prior}. In low analytic rank, Coates and Wiles \cite{CoatesWiles} proved that $L(E,1)\neq 0$ implies $\rk E=0$ when $E$ has complex multiplication by the ring of integers of an imaginary quadratic field of class number one. Gross and Zagier \cite{GZ} and Kolyvagin \cite{Kolyvagin} proved the rank equality over $\Q$ when $\ord_{s=1}L(E/\Q,s)\le 1$. Over totally real fields, Zhang \cite{Zhang} extended this rank-at-most-one theorem to modular elliptic curves under his degree or level hypothesis.
+
+In higher rank, OpenAI \cite{OAISha,OAIBSD,OAIRH} developed a synthetic arithmetic intersection theory and proved the rank equality for every elliptic curve over $\Q$. They also handled sign components over Galois extensions and proved finiteness of Tate--Shafarevich groups over all number fields.
+
+Chandler \cite{Chandler} extended that method to all conjugate embeddings of a curve at once. His Theorem~A proves the rank equality for CM curves and modular non-CM curves over totally real or imaginary quadratic fields. His Theorem~B separates every abelian Artin twist for an elliptic curve over $\Q$. In separate work \cite{ChandlerGL}, he proved the rank conjecture for modular abelian varieties of $\mathrm{GL}_2$-type over $\Q$.
+
+In \cite{GoelRank}, we combined potential modularity with Chandler's Theorem~A to remove the modularity hypothesis over every totally real field and every imaginary quadratic field. That paper also treated elliptic curves over CM fields whose $j$-invariant lies in $F^+\setminus\{0,1728\}$, together with quadratic twists of curves over $F^+$. For extensions abelian over a totally real subfield, \cite{GoelRank} proved the equivariant rank formula whenever the induced character has rational real part.
+
+Here we use the analytic continuation and zero theorems of \cite[Theorem 3.1]{GoelGRH}, together with the comparison and realization arguments in \cite[\S\S2--10]{Chandler}, rather than only the statements of Chandler's rank theorems. The scalar subtraction on \cite[p.~31]{Chandler} uses the Riemann hypothesis for the Riemann zeta function via \cite[Lemma 3.20, p.~121]{OAIRH} and the extended Riemann hypothesis theorem cited there, specialized to $\Q$. In Sections~\ref{sec:analytic}--\ref{sec:cross-descent} we state each modification we make and where each input enters.
+
+\medskip\noindent\textbf{Idea of the proof.}
+We organize the proof in four stages, treating the CM field problem and the cyclic character problem in one common framework.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Prime distribution and the upper bound (Section~\ref{sec:analytic}).}
+We fix a cyclic subgroup $H\le G$ with fixed field $B=P^H$. From \cite[Theorem 3.1]{GoelGRH} we obtain the completed $L$-functions $L_\chi(s)$ and the nonvanishing of the symmetric square at $u=1$ by inducing local parameters. We replace Chandler's cuspidal pole test on \cite[p.~25]{Chandler} by a second moment from $\zeta_Y^S(u)L^S(u,\operatorname{Sym}^2 U_{A/Y})$. From this we deduce the prime equidistribution law, the signed rectangle formulas for $L_\chi$, and the upper bound $\rk E(P)\le \sum_{\chi\in\widehat H} r_\chi$.
+
+\item \emph{Directions from local subgroups (Section~\ref{sec:directions}).}
+We work inside the full compact label group $K$ without assuming that $B/\Q$ is normal. To build $r_\chi$ independent directions, we extend coefficient algebras by zero from an open stabilizer subgroup $U\le K$ using the scaled map $I_U f = [K:U]1_U f$. When $E$ has split CM over a CM field ($d=2$), we replace the two-embedding group by an index-$n/2$ subgroup $K_0$ fixing the underlying totally real embedding. For a nonreal character $\chi$ of $H$, we place $e\Hh[H]$ on the stabilizer $J$ of a single embedding and extract $r_\chi$ orthogonal axes obeying $\langle \xi_i a, \xi_j a'\rangle = \delta_{ij}\Re\chi(a(a')^{-1})$.
+
+\item \emph{Placewise crossings, descent, and equivariance (Section~\ref{sec:cross-descent}).}
+We keep row labels $a\in H$ separate from local place summands $w$ of $B$. On the $w$-summand of a good degree-one place, the downward crossing sends high row $a$ to low row $\sigma_w a$, where $\sigma_w\in H$ is arithmetic Frobenius. Completely split rational primes produce geometric points $X_{i,a}$, while to prove $X_{i,a}\in E(P)$ we count \emph{all} absolute degree-one places of $P$. We then compare mixed rows at places with $\sigma_w=a^{-1}$ to prove $X_{i,a}=aX_{i,1}$, and the Gram relation bound yields $m_\chi\ge r_\chi$.
+
+\item \emph{Passage to general Galois groups (Section~\ref{sec:final}).}
+We sum $m_\chi\ge r_\chi$ over $\widehat H$ and compare against the upper bound over $P$, so that $m_\chi=r_\chi$ for every character of every cyclic $H\le G$. Because characters induced from cyclic subgroups span all complex class functions of $G$, we extend the difference linearly and apply Frobenius reciprocity. This proves Theorem~\ref{thm:eq} for every $\rho$ and every intermediate field $Y$, without taking fractional powers of $L$-functions.
+\end{enumerate}
+
+\medskip\noindent\textbf{How Sections~\ref{sec:analytic}--\ref{sec:cross-descent} connect to \cite{Chandler,OAIBSD,OAIRH}.}
+Readers who want the conceptual map before entering the technical steps can keep four objects in mind. In Section~\ref{sec:analytic}, we work in the restriction category of \cite{Chandler,OAIRH}, which tracks prime-weighted spaces of sections on all conjugate curves at once by log-prime time $t$, compact phase $k\in K$, and depth $u$; prime equidistribution turns vanishing order $r_\chi$ into the signed rectangle sum and bounds $\rk E(P)$ from above. In Section~\ref{sec:directions}, the quadratic form $\mathcal{B}$ measures the energy of waves on $K$, and its positivity produces vectors $\xi_i$ in a quaternionic inner-product space $W$ that act as prototypes of independent rational points with prescribed stabilizer and character Gram matrix. In Section~\ref{sec:cross-descent}, admissible cuts and dual jet packets $J_X(t)$ turn those vectors into spaces of sections on Weierstrass pencils $(U,V)$, and shortening by the Frobenius bracket $(U_0 V_1^q - U_1 V_0^q)^{0.03Nk}$ in \eqref{eq:place-bracket} tests the mod-$q$ Frobenius relation $V^q \equiv U \pmod{w}$, forcing geometric support, rationality over $P$, and Galois equivariance $X_{i,a}=aX_{i,1}$.
 
 \section{The field system, prime sums and the upper bound}\label{sec:analytic}
 
@@ -1549,10 +1559,65 @@ gives the multiplicity over $A$. Taking $P=F$ also completes
 Theorem~\ref{thm:cm}.
 \end{proof}
 
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:cm} and~\ref{thm:eq} prove the Birch and Swinnerton-Dyer rank equality over every CM field and the equivariant multiplicity formula across nonabelian Galois towers over totally real and CM fields. Four concrete problems remain open beyond our theorems.
+
+First, although Theorem~\ref{thm:cm} settles the untwisted CM case ($P=F$) over every CM field and \cite[Theorem~B]{Chandler} settles abelian extensions of $\Q$, our equivariant theorem assumes that $E$ has no complex multiplication:
+
+\needspace{7\baselineskip}
+\begin{conjecture}[Equivariant rank formula for CM elliptic curves]\label{conj:cm-eq}
+\leavevmode\par\nobreak\noindent
+Let $F$ be a number field, let $E/F$ be an elliptic curve with complex multiplication, and let $P/F$ be a finite Galois extension with group $G$. Then the Birch--Swinnerton-Dyer--Deligne--Gross multiplicity equality \cite[Conjecture~1.1]{DD},
+\[
+ \ord_{s=1} L(E/F,\rho,s) = \dim_\C \operatorname{Hom}_G(\rho, E(P)\otimes_\Z \C),
+\]
+holds for every finite-dimensional complex representation $\rho$ of $G$.
+\end{conjecture}
+
+On the analytic side, \cite[Theorem 3.1]{GoelGRH} already supplies continuation, functional equations, and critical-line zero location for CM curves with arbitrary finite-image twists over every number field $F$. Two structural steps remain in Section~\ref{sec:directions}: combining the split-CM embedding pair ($d=2$) with the character block $e\Hh[H]$, and extending the two-embedding stabilizer $K_0$ (with $[K_0:J]=2$) beyond cyclic fixed fields $B=P^H$ that are closed under complex conjugation.
+
+Second, for non-CM curves, every local and global step in Sections~\ref{subsec:fieldsetup}--\ref{sec:cross-descent} works over an arbitrary number field $F$, because $d=4$ and $K_0$ never enters. We restrict $F$ and $R$ to be totally real or CM solely in Lemma~\ref{lem:primitive}, where we invoke potential automorphy via \cite[Theorem 3.1]{GoelGRH}:
+
+\needspace{7\baselineskip}
+\begin{conjecture}[Non-CM elliptic curves over arbitrary number fields]\label{conj:gen-field}
+\leavevmode\par\nobreak\noindent
+Let $F$ be an arbitrary number field, let $E/F$ be a non-CM elliptic curve, and let $P/F$ be a finite Galois extension with group $G$. Then the rank equality of Tate \cite{Tate} and its equivariant refinement \cite[Conjecture~1.1]{DD},
+\[
+ \ord_{s=1} L(E/F,\rho,s) = \dim_\C \operatorname{Hom}_G(\rho, E(P)\otimes_\Z \C),
+\]
+hold for every complex representation $\rho$ of $G$. Over every mixed-signature and non-CM totally imaginary number field $F$, this gives $\rk E(F) = \ord_{s=1} L(E/F,s)$.
+\end{conjecture}
+
+Once those analytic inputs extend to non-CM curves over general number fields, our restriction and degree-one descent proof carries through directly.
+
+Third, when an abelian variety splits up to isogeny over $P$ into pairwise nonisogenous non-CM elliptic curves over $F$, Theorem~\ref{thm:eq} combines with \cite[Corollary 4.2]{GoelRank}, and over $\Q$, Chandler \cite{ChandlerGL} proved the rank conjecture for modular abelian varieties of $\mathrm{GL}_2$-type. For genuinely simple abelian varieties of higher dimension, both automorphy and the simultaneous frame of Section~\ref{sec:directions} remain open:
+
+\needspace{6\baselineskip}
+\begin{openquestion}[Higher-dimensional abelian varieties over CM fields]\label{oq:abelian}
+\leavevmode\par\nobreak\noindent
+Does the Birch and Swinnerton-Dyer rank equality \cite{Tate}, together with its equivariant Artin-twist refinement \cite[Conjecture~1.1]{DD}, hold for every simple abelian variety $A$ of dimension $g\ge 2$ over every totally real and CM field $F$?
+\end{openquestion}
+
+\needspace{10\baselineskip}
+Finally, although finiteness of the Tate--Shafarevich group is proved in \cite{OAISha} and Theorems~\ref{thm:cm} and~\ref{thm:eq} fix the order of vanishing, our comparisons in Sections~\ref{sec:analytic} and~\ref{sec:cross-descent} capture only the leading quadratic growth rate $r_\chi |I||I'|$ in Proposition~\ref{prop:rectangles}:
+
+\begin{openquestion}[Leading-coefficient and equivariant Tamagawa formulas]\label{oq:leading}
+\leavevmode\par\nobreak\noindent
+For an elliptic curve $E/F$ over a CM field $F$ and an Artin representation $\rho$ in the range of Theorem~\ref{thm:eq}, can we refine the arithmetic intersection method to determine the leading Taylor coefficient of $L(E/F,\rho,s)$ at $s=1$ in terms of periods, regulators, Tamagawa numbers, and the Tate--Shafarevich group?
+\end{openquestion}
+
+To recover the exact leading Taylor coefficient, and its equivariant refinement for nonabelian $G$, we would need sharp control of lower-order terms in the arithmetic degree beyond the asymptotic limits we use here.
+
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
+\bibitem{BSD}
+B.~J.~Birch and H.~P.~F.~Swinnerton-Dyer, \emph{Notes on elliptic
+curves.~II}, J.~Reine Angew.\ Math.\ \textbf{218} (1965), 79--108.
+
 \bibitem{Chandler}
 J.~Chandler, \emph{The Birch and Swinnerton-Dyer rank conjecture
 for CM and modular elliptic curves over totally real and imaginary
@@ -1562,22 +1627,44 @@ quadratic fields}, version 1.0.0, December 20, 2026,
 \bibitem{ChandlerGL}
 J.~Chandler, \emph{The Birch and Swinnerton-Dyer rank conjecture for
 abelian varieties of $\mathrm{GL}_2$-type over the rationals},
+December 21, 2026,
 \url{https://doi.org/10.5281/zenodo.25477760}
+
+\bibitem{CoatesWiles}
+J.~Coates and A.~Wiles, \emph{On the conjecture of Birch and
+Swinnerton-Dyer}, Invent.\ Math.\ \textbf{39} (1977), 223--251.
+
+\bibitem{Deligne}
+P.~Deligne, \emph{Valeurs de fonctions $L$ et p\'eriodes d'int\'egrales},
+in \emph{Automorphic Forms, Representations and $L$-Functions}, Part~2,
+Proc.\ Sympos.\ Pure Math.\ \textbf{33}, Amer.\ Math.\ Soc.,
+Providence, RI, 1979, pp.~313--346.
 
 \bibitem{DD}
 T.~Dokchitser and V.~Dokchitser, \emph{Regulator constants and the
-parity conjecture}, Invent. Math. \textbf{178} (2009), 23--71,
+parity conjecture}, Invent.\ Math.\ \textbf{178} (2009), 23--71,
 \url{https://arxiv.org/abs/0709.2852}
 
 \bibitem{GoelGRH}
 D.~Goel, \emph{Grand Riemann Hypothesis proven for elliptic curves
-over totally real and CM fields}, version 6, December 2026,
+over totally real and CM fields}, version~6, December 20, 2026,
+\url{https://hexagonmath.org/2612.05101} $\cdot$
 \url{https://doi.org/10.5281/zenodo.25486802}
 
 \bibitem{GoelRank}
 D.~Goel, \emph{The Birch and Swinnerton-Dyer rank conjecture proven
-over every totally real field}, version 2, December 21, 2026,
+over every totally real field}, version~2, December 21, 2026,
+\url{https://hexagonmath.org/2612.05509} $\cdot$
 \url{https://doi.org/10.5281/zenodo.25490669}
+
+\bibitem{GZ}
+B.~H.~Gross and D.~B.~Zagier, \emph{Heegner points and derivatives of
+$L$-series}, Invent.\ Math.\ \textbf{84} (1986), 225--320.
+
+\bibitem{Kolyvagin}
+V.~A.~Kolyvagin, \emph{Euler systems}, in \emph{The Grothendieck
+Festschrift}, Vol.~II, Progr.\ Math.\ \textbf{87}, Birkh\"auser,
+Boston, 1990, pp.~435--483.
 
 \bibitem{OAISha}
 OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian
@@ -1593,5 +1680,24 @@ elliptic curves over $\Q$}, December 19, 2026,
 OpenAI, \emph{The Riemann hypothesis for elliptic curves over
 $\Q$ and their symmetric powers}, December 19, 2026,
 \url{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}
+
+\bibitem{Rohrlich}
+D.~E.~Rohrlich, \emph{The vanishing of certain Rankin--Selberg
+convolutions}, in \emph{Automorphic Forms and Analytic Number Theory},
+CRM, Montreal, 1990, pp.~123--133.
+
+\bibitem{Tate}
+J.~Tate, \emph{On the conjectures of Birch and Swinnerton-Dyer and a
+geometric analog}, S\'eminaire Bourbaki, 18e ann\'ee, 1965/66,
+no.~306, pp.~415--440.
+
+\bibitem{Wiles}
+A.~Wiles, \emph{The Birch and Swinnerton-Dyer conjecture}, in
+\emph{The Millennium Prize Problems}, Amer.\ Math.\ Soc.\ and Clay
+Math.\ Inst., Providence, RI, 2006, pp.~31--41.
+
+\bibitem{Zhang}
+S.~Zhang, \emph{Heights of Heegner points on Shimura curves},
+Ann.\ of Math.\ (2) \textbf{153} (2001), 27--147.
 \end{thebibliography}
 \end{document}
